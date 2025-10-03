@@ -1,0 +1,136 @@
+/* Sidebar background */
+.sidebar {
+    -fx-background-color: #1a1a1a;
+
+}
+
+/* App Logo / Title */
+.sidebar .label {
+    -fx-text-fill: #ffffff;
+
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-padding: 0 0 20px 0;
+}
+
+/* Sidebar buttons */
+/* Sidebar buttons */
+.sidebar-button {
+    -fx-background-color: #2196F3;   /* Bright Blue */
+    -fx-text-fill: #ffffff;
+
+    -fx-alignment: center-left;
+
+    -fx-padding: 8 15 8 15;
+    -fx-cursor: hand;
+    -fx-background-radius: 6;
+}
+.choice-box {
+    -fx-background-color: #e8e8e8;      /* Background color */
+    -fx-border-color: #4CAF50;          /* Border color */
+    -fx-border-width: 2;                 /* Border thickness */
+    -fx-border-radius: 15;               /* Curve radius */
+    -fx-background-radius: 15;           /* Curve radius for background */
+    -fx-padding: 6 80 6 80;              /* Padding inside ChoiceBox */
+                    /* Font size */
+    -fx-text-fill: #0059d6;
+    -fx-font-weight: bold;
+    -fx-font-size: 22px;
+    -fx-alignment: center-right;
+}
+.HOME-box {
+     -fx-background-color: #e8e8e8;
+     -fx-font-weight: bold;
+     -fx-border-color: #4CAF50; /* Border color */
+     -fx-border-width: 2; /* Border thickness */
+     -fx-border-radius: 15; /* Curve radius */
+     -fx-background-radius: 15; /* Curve radius for background */
+     -fx-padding: 6 80 6 80;
+     -fx-font-size: 22px;
+     -fx-alignment: center-right;
+
+ }
+.PR{
+    -fx-background-color: #e8e8e8;
+    -fx-font-weight: bold;
+    -fx-border-color: #4CAF50; /* Border color */
+    -fx-border-width: 2; /* Border thickness */
+    -fx-border-radius: 15; /* Curve radius */
+    -fx-background-radius: 15; /* Curve radius for background */
+    -fx-padding: 6 75 6 75;
+    -fx-font-size: 22px;
+    -fx-alignment: center-right;
+
+}
+.HR{
+    -fx-background-color: #e8e8e8;
+    -fx-font-weight: bold;
+    -fx-border-color: #4CAF50; /* Border color */
+    -fx-border-width: 2; /* Border thickness */
+    -fx-border-radius: 15; /* Curve radius */
+    -fx-background-radius: 15; /* Curve radius for background */
+    -fx-padding: 6 40 6 40;
+    -fx-font-size: 22px;
+    -fx-alignment: center-right;
+
+}
+
+.bk{
+    -fx-background-color: #574d8c;
+}
+.PP{
+    -fx-background-color: #e8e8e8;
+    -fx-font-weight: bold;
+    -fx-border-color: #4CAF50; /* Border color */
+    -fx-border-width: 2; /* Border thickness */
+    -fx-border-radius: 15; /* Curve radius */
+    -fx-background-radius: 15; /* Curve radius for background */
+    -fx-padding: 6 80 6 80;
+    -fx-font-size: 22px;
+    -fx-alignment: center-right;
+}
+.EM-box {
+    -fx-background-color: #e8e8e8;
+    -fx-font-weight: bold;
+    -fx-border-color: #4CAF50; /* Border color */
+    -fx-border-width: 2; /* Border thickness */
+    -fx-border-radius: 15; /* Curve radius */
+    -fx-background-radius: 15; /* Curve radius for background */
+    -fx-padding: 6 60 6 60;
+    -fx-alignment: center-right;
+
+}
+.PP:focused {
+    -fx-background-color: #1abc9c;   /* click/active hole color change hobe */
+}
+.PR:focused {
+    -fx-background-color: #1abc9c;   /* click/active hole color change hobe */
+}
+.EM-box:focused {
+    -fx-background-color: #1abc9c;   /* click/active hole color change hobe */
+}
+
+     /* Hover effect */
+.sidebar-button-hover {
+    -fx-background-color: #1976D2;   /* Darker Blue */
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-alignment: center-right;
+    -fx-padding: 6 80 6 80;
+}
+.sidebaremployee {
+    -fx-background-color: #1976D2;   /* Darker Blue */
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-alignment: center-right;
+    -fx-padding: 6 50 6 50;
+}
+
+/* Focused/Selected */
+.sidebar-button-focused {
+    -fx-background-color: #0D47A1;   /* Deep Blue */
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}

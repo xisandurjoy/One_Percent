@@ -1,0 +1,56 @@
+
+.anchor-paneWelcome {
+    -fx-background-color: linear-gradient(to bottom, #f7f7f7, #d6e4f0);
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+/* Title and Tagline */
+.app-title-welcome {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.tagline-welcome {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7f8c8d;
+}
+
+/* Form title */
+.form-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #34495e;
+}
+
+/* Input fields */
+.text-field-log, .password-field, .combo-box {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1;
+    -fx-padding: 6 8;
+}
+
+.text-field-log:focused, .password-field:focused, .combo-box:focused {
+    -fx-border-color: #3498db;
+    -fx-effect: dropshadow(gaussian, rgba(52,152,219,0.2), 6, 0, 0, 0);
+}
+
+/* Login Button */
+.login-btn {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+}
+
+.login-btn:hover {
+    -fx-background-color: #2980b9;
+}
+
+/* Footer */
+.footer {
+    -fx-font-size: 10px;
+    -fx-text-fill: #95a5a6;
+}

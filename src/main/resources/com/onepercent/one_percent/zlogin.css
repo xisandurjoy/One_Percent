@@ -1,0 +1,102 @@
+/* Root background */
+.anchor-pane {
+    -fx-background-color: linear-gradient(to bottom right, #111111, #222222);
+}
+
+/* Login card box */
+.login-card-log {
+    -fx-background-color: #1e1e1e;
+    -fx-background-radius: 15;
+    -fx-padding: 30;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 20, 0.3, 0, 8);
+}
+
+
+/* Input fields */
+.textField-login{
+    -fx-background-color: #2b2b2b;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: gray;
+    -fx-padding: 8;
+    -fx-font-size: 14px;
+    -fx-border-color: transparent;
+}
+
+/* Input hover effect */
+.textField-login:hover{
+    -fx-background-color: #333333;
+}
+/* ChoiceBox general styling */
+.choice-box-login {
+    -fx-background-color: #2b2b2b;      /* Background color */
+    -fx-border-color: #4CAF50;          /* Border color */
+    -fx-border-width: 2;                 /* Border thickness */
+    -fx-border-radius: 15;               /* Curve radius */
+    -fx-background-radius: 15;           /* Curve radius for background */
+    -fx-padding: 5 10 5 10;              /* Padding inside ChoiceBox */
+    -fx-font-size: 14px;                 /* Font size */
+    -fx-text-fill: #333333;              /* Text color */
+}
+.employee-edit-box {
+    -fx-background-color: #2b2b2b;      /* Background color */
+    -fx-border-color: #4CAF50;          /* Border color */
+    -fx-border-width: 2;                 /* Border thickness */
+    -fx-border-radius: 15;               /* Curve radius */
+    -fx-background-radius: 15;           /* Curve radius for background */
+    -fx-padding: 5 10 5 10;              /* Padding inside ChoiceBox */
+    -fx-font-size: 14px;                 /* Font size */
+    -fx-text-fill: #333333;
+    -fx-text-fill: #ffffff/* Text color */
+}
+.rjbox-login {
+    -fx-background-color: #2b2b2b;      /* Background color */
+    -fx-border-color: #4CAF50;          /* Border color */
+    -fx-border-width: 2;                 /* Border thickness */
+    -fx-border-radius: 15;               /* Curve radius */
+    -fx-background-radius: 15;           /* Curve radius for background */
+    -fx-padding: 5 10 5 10;              /* Padding inside ChoiceBox */
+    -fx-font-size: 12px;                 /* Font size */
+    -fx-text-fill: #333333;              /* Text color */
+}
+
+
+
+.logo-neon {
+    -fx-background-color: #222222;
+    -fx-background-radius: 50%;
+    -fx-border-radius: 50%;
+    -fx-border-width: 2;
+    -fx-border-color: #00FFFF;
+    -fx-effect: dropshadow( gaussian, #00FFFF, 20, 0.7, 0, 0 );
+}
+.label-footer {
+    -fx-text-fill: #cccccc;
+    -fx-font-size: 11px;
+    -fx-alignment: center;
+}
+
+/* Login button */
+.login-button-zlog {
+    -fx-background-color: #0059ff;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-padding: 10 20 10 20;
+    -fx-cursor: hand;
+}
+.back-button {
+    -fx-background-color: transparent;   /* সাদা ব্যাকগ্রাউন্ড সরাবে */
+    -fx-border-color: transparent;       /* কোনো border থাকলে সরাবে */
+}
+
+
+
+
+
+/* Login button hover */
+.login-button-zlog:hover {
+    -fx-background-color: #0040cc;
+}
+

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.onepercent.one_percent.Controllers.LoginController">
+   <children>
+      <ImageView fitHeight="184.0" fitWidth="206.0" layoutX="363.0" layoutY="268.0" pickOnBounds="true" preserveRatio="true" styleClass="logo-neon">
+         <image>
+            <Image url="@images/opgrd.png" />
+         </image>
+      </ImageView>
+      <Label layoutX="388.0" layoutY="193.0" prefHeight="32.0" prefWidth="154.0" text="Welcome to One Percent" textFill="#1cffd5">
+         <font>
+            <Font name="Arial Bold" size="15.0" />
+         </font></Label>
+      <AnchorPane layoutX="772.0" layoutY="162.0" prefHeight="410.0" prefWidth="362.0" styleClass="login-card-log" stylesheets="@login.css">
+         <children>
+            <TextField fx:id="emailField" layoutX="61.0" layoutY="53.0" prefHeight="47.0" prefWidth="234.0" promptText="Email " styleClass="textField-login" />
+            <PasswordField fx:id="passwordField" layoutX="61.0" layoutY="127.0" prefHeight="47.0" prefWidth="234.0" promptText="Password" styleClass="textField-login" />
+            <ChoiceBox fx:id="roleChoice" layoutX="61.0" layoutY="205.0" prefHeight="47.0" prefWidth="234.0" styleClass="textField-login" />
+            <Label layoutX="133.0" layoutY="14.0" styleClass="label-footer" stylesheets="@zlogin.css" text="One Percent Login" />
+            <Button layoutX="137.0" layoutY="270.0" mnemonicParsing="false" onAction="#loginEvent" styleClass="login-button-zlog" text="Login" />
+            <Label layoutX="80.0" layoutY="359.0" styleClass="label-footer" text="© 2025 One Percent. All Rights Reserved.">
+               <stylesheets>
+                  <URL value="@zlogin.css" />
+                  <URL value="@wlogin_style.css" />
+               </stylesheets></Label>
+            <Label fx:id="emailError" layoutX="80.0" layoutY="100.0" textFill="RED" />
+            <Label fx:id="passwordError" layoutX="80.0" layoutY="174.0" textFill="RED" />
+            <Label layoutX="71.0" layoutY="326.0" onMouseClicked="#regEvent" text="Create New Account" textFill="#0080ff" underline="true" />
+            <Label layoutX="192.0" layoutY="326.0" onMouseClicked="#forgotEvent" text="Forget password?" textFill="#0080ff" underline="true" />
+         </children>
+      </AnchorPane>
+      <Separator layoutX="640.0" layoutY="162.0" orientation="VERTICAL" prefHeight="442.0" prefWidth="28.0" styleClass="forgotHober" />
+   </children>
+   <stylesheets>
+      <URL value="@zlogin.css" />
+      <URL value="@wlogin_style.css" />
+      <URL value="@wstyle.css" />
+   </stylesheets>
+</AnchorPane>
