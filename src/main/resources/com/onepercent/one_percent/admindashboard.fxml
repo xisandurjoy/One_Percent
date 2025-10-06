@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
 <?import java.lang.String?>
 <?import java.net.URL?>
 <?import javafx.scene.chart.CategoryAxis?>
@@ -19,18 +20,17 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="720.0" prefWidth="1280.0" styleClass="bk" stylesheets="@zadmin.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.onepercent.one_percent.Controllers.AdminDashboardController">
+<AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.onepercent.one_percent.Controllers.AdminDashboardController">
    <children>
-      <AnchorPane fx:id="homePane" layoutX="324.0" prefHeight="828.0" prefWidth="1280.0" styleClass="root" visible="false">
+      <AnchorPane fx:id="homePane" layoutX="324.0" prefHeight="720.0" prefWidth="956.0" styleClass="root" visible="false">
          <children>
-            <ImageView fitHeight="684.0" fitWidth="725.0" layoutX="292.0" layoutY="104.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="586.0" fitWidth="684.0" layoutX="292.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@oplogo%20(2).png" />
                </image>
             </ImageView>
-            <Button mnemonicParsing="false" prefHeight="104.0" prefWidth="1280.0" style="-fx-background-color: #175163;" styleClass="home-headline" stylesheets="@zhome.css" text="HOME" textFill="#175163" />
-            <Label layoutX="414.0" layoutY="130.0" style="-fx-border-radius: #27b93b;" styleClass="home-headline" text="Welcome , Admin!" textFill="#27b93b" />
-            <AnchorPane layoutX="296.0" layoutY="247.0" prefHeight="186.0" prefWidth="269.0" style="-fx-background-color: #1f1f1f;">
+            <Label layoutX="219.0" layoutY="-2.0" style="-fx-border-radius: #27b93b;" styleClass="home-headline" text="Welcome , Admin!" textFill="#27b93b" />
+            <AnchorPane layoutX="101.0" layoutY="119.0" prefHeight="186.0" prefWidth="269.0" style="-fx-background-color: #1f1f1f;">
                <children>
                   <ImageView fitHeight="32.0" fitWidth="33.0" layoutX="6.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -64,7 +64,7 @@
                   </ImageView>
                </children>
             </AnchorPane>
-            <AnchorPane layoutX="713.0" layoutY="245.0" prefHeight="186.0" prefWidth="269.0" style="-fx-background-color: #1f1f1f;">
+            <AnchorPane layoutX="518.0" layoutY="117.0" prefHeight="186.0" prefWidth="269.0" style="-fx-background-color: #1f1f1f;">
                <children>
                   <ImageView fitHeight="33.0" fitWidth="33.0" layoutX="6.0" layoutY="2.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -98,7 +98,7 @@
                   </ImageView>
                </children>
             </AnchorPane>
-            <AnchorPane layoutX="287.0" layoutY="524.0" prefHeight="186.0" prefWidth="269.0" style="-fx-background-color: #1f1f1f;">
+            <AnchorPane layoutX="98.0" layoutY="326.0" prefHeight="186.0" prefWidth="269.0" style="-fx-background-color: #1f1f1f;">
                <children>
                   <ImageView fitHeight="32.0" fitWidth="33.0" layoutX="5.0" layoutY="3.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -132,7 +132,7 @@
                   </ImageView>
                </children>
             </AnchorPane>
-            <AnchorPane layoutX="713.0" layoutY="524.0" prefHeight="186.0" prefWidth="269.0" style="-fx-background-color: #1f1f1f;">
+            <AnchorPane layoutX="518.0" layoutY="322.0" prefHeight="186.0" prefWidth="269.0" style="-fx-background-color: #1f1f1f;">
                <children>
                   <ImageView fitHeight="32.0" fitWidth="45.0" layoutX="4.0" layoutY="5.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -172,25 +172,25 @@
             <URL value="@wstyle.css" />
          </stylesheets>
       </AnchorPane>
-      <AnchorPane layoutY="1.0" prefHeight="828.0" prefWidth="324.0" styleClass="sidebar" stylesheets="@zadmin.css">
+      <AnchorPane layoutY="1.0" prefHeight="720.0" prefWidth="324.0" styleClass="sidebar" stylesheets="@zadmin.css">
          <children>
-            <ImageView fitHeight="116.0" fitWidth="114.0" layoutX="105.0" layoutY="50.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="116.0" fitWidth="114.0" layoutX="105.0" layoutY="33.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@images/user.png" />
                </image>
             </ImageView>
-            <Label layoutX="116.0" layoutY="172.0" prefHeight="14.0" prefWidth="92.0" text="Welcome">
+            <Label layoutX="116.0" layoutY="159.0" prefHeight="14.0" prefWidth="92.0" text="Welcome">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <Label layoutX="124.0" layoutY="186.0" text="Admin">
+            <Label layoutX="124.0" layoutY="174.0" text="Admin">
                <font>
                   <Font size="24.0" />
                </font>
             </Label>
-            <Separator layoutX="62.0" layoutY="237.0" prefWidth="200.0" />
-            <VBox layoutX="11.0" layoutY="249.0" prefHeight="577.0" prefWidth="311.0" styleClass="sidebar" stylesheets="@zadmin.css">
+            <Separator layoutX="62.0" layoutY="215.0" prefWidth="200.0" />
+            <VBox layoutX="11.0" layoutY="227.0" prefHeight="465.0" prefWidth="311.0" styleClass="sidebar" stylesheets="@zadmin.css">
                <children>
                   <AnchorPane prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
                      <children>
@@ -294,16 +294,15 @@
             </VBox>
          </children>
       </AnchorPane>
-      <AnchorPane fx:id="clientPane" layoutX="320.0" layoutY="3.0" prefHeight="828.0" prefWidth="1280.0" styleClass="root" visible="false">
+      <AnchorPane fx:id="clientPane" layoutX="320.0" prefHeight="720.0" prefWidth="956.0" styleClass="root" visible="false">
          <children>
-            <ImageView fitHeight="684.0" fitWidth="725.0" layoutX="292.0" layoutY="104.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="684.0" fitWidth="725.0" layoutX="292.0" layoutY="-35.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@oplogo%20(2).png" />
                </image>
             </ImageView>
-            <Button mnemonicParsing="false" prefHeight="104.0" prefWidth="1280.0" style="-fx-background-color: #175163;" styleClass="home-headline" stylesheets="@zhome.css" text="CLIENTS" textFill="#175163" />
-            <TextField fx:id="searchField" layoutX="114.0" layoutY="210.0" prefHeight="46.0" prefWidth="446.0" promptText="Eearch here to find" styleClass="textField-login" stylesheets="@zlogin.css" />
-            <TableView fx:id="clientTable" layoutX="114.0" layoutY="278.0" prefHeight="482.0" prefWidth="446.0" stylesheets="@zclient.css">
+            <TextField fx:id="searchField" layoutX="13.0" layoutY="104.0" prefHeight="46.0" prefWidth="446.0" promptText="Eearch here to find" styleClass="textField-login" stylesheets="@zlogin.css" />
+            <TableView fx:id="clientTable" layoutX="13.0" layoutY="172.0" prefHeight="482.0" prefWidth="446.0" stylesheets="@zclient.css">
               <columns>
                 <TableColumn fx:id="idclientColoum" prefWidth="83.20001220703125" text="ID" />
                 <TableColumn fx:id="nameClientColoum" prefWidth="96.79998779296875" text="NAME" />
@@ -317,7 +316,7 @@
                   <String fx:value="table-view_cell" />
                </styleClass>
             </TableView>
-            <AnchorPane layoutX="736.0" layoutY="204.0" prefHeight="530.0" prefWidth="446.0" styleClass="login-card-log" stylesheets="@zlogin.css">
+            <AnchorPane layoutX="494.0" layoutY="98.0" prefHeight="530.0" prefWidth="446.0" styleClass="login-card-log" stylesheets="@zlogin.css">
                <children>
                   <Label layoutX="115.0" layoutY="33.0" prefHeight="22.0" prefWidth="215.0" stylesheets="@zclient.css" text="Add/Edit/Delete Clients" textFill="#fffbfb">
                      <font>
@@ -345,23 +344,22 @@
                   </Button>
                </children>
             </AnchorPane>
-            <Separator layoutX="647.0" layoutY="198.0" orientation="VERTICAL" prefHeight="562.0" prefWidth="8.0" />
+            <Separator layoutX="493.0" layoutY="92.0" orientation="VERTICAL" prefHeight="562.0" prefWidth="8.0" />
          </children>
          <stylesheets>
             <URL value="@zhome.css" />
             <URL value="@wstyle.css" />
          </stylesheets>
       </AnchorPane>
-      <AnchorPane fx:id="employeePane" layoutX="324.0" layoutY="3.0" prefHeight="828.0" prefWidth="1280.0" style="-fx-background-color: #203a43;" visible="false">
+      <AnchorPane fx:id="employeePane" layoutX="324.0" prefHeight="720.0" prefWidth="956.0" style="-fx-background-color: #203a43;" visible="false">
          <children>
-            <ImageView fitHeight="684.0" fitWidth="725.0" layoutX="344.0" layoutY="134.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="454.0" fitWidth="684.0" layoutX="344.0" layoutY="134.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@oplogo%20(2).png" />
                </image>
             </ImageView>
-            <Button mnemonicParsing="false" prefHeight="104.0" prefWidth="1280.0" style="-fx-background-color: #175163;" styleClass="home-headline" stylesheets="@zhome.css" text="EMPLOYEE" textFill="#175163" />
-            <TextField fx:id="employeeSearchField" layoutX="45.0" layoutY="194.0" onKeyPressed="#employeeSearchEvent" prefHeight="48.0" prefWidth="650.0" promptText="Search her by id or name" styleClass="rjbox-login" stylesheets="@zlogin.css" />
-            <TableView fx:id="employeeTableView" layoutX="44.0" layoutY="268.0" prefHeight="476.0" prefWidth="650.0" style="-fx-background-color: #4CAF50;" styleClass="login-card-log" stylesheets="@zlogin.css">
+            <TextField fx:id="employeeSearchField" layoutX="3.0" layoutY="29.0" onKeyPressed="#employeeSearchEvent" prefHeight="48.0" prefWidth="650.0" promptText="Search her by id or name" styleClass="rjbox-login" stylesheets="@zlogin.css" />
+            <TableView fx:id="employeeTableView" layoutX="2.0" layoutY="96.0" prefHeight="476.0" prefWidth="650.0" style="-fx-background-color: #4CAF50;" styleClass="login-card-log" stylesheets="@zlogin.css">
               <columns>
                 <TableColumn fx:id="employeeIdColoum" prefWidth="56.79998779296875" text="ID" />
                 <TableColumn fx:id="employeeNameColoum" prefWidth="93.60003662109375" text="NAME" />
@@ -371,8 +369,7 @@
                   <TableColumn fx:id="employeeStatusColoum" prefWidth="121.5999755859375" text="STATUS" />
               </columns>
             </TableView>
-            <Separator layoutX="759.0" layoutY="194.0" orientation="VERTICAL" prefHeight="558.0" prefWidth="8.0" />
-            <AnchorPane layoutX="832.0" layoutY="194.0" prefHeight="552.0" prefWidth="358.0" styleClass="login-card-log" stylesheets="@zlogin.css">
+            <AnchorPane layoutX="448.0" layoutY="29.0" prefHeight="552.0" prefWidth="358.0" styleClass="login-card-log" stylesheets="@zlogin.css">
                <children>
                   <Label layoutX="96.0" layoutY="14.0" text="Add/Edit/Delete Panel" textFill="#00ff17" underline="true">
                      <font>
@@ -396,22 +393,11 @@
                   <Button fx:id="employeeDeleteButton" layoutX="191.0" layoutY="473.0" mnemonicParsing="false" onAction="#employeeDeleteEvent" prefHeight="26.0" prefWidth="53.0" style="-fx-background-color: #dc2020;" text="Delete" visible="false" />
                </children>
             </AnchorPane>
-            <ImageView fitHeight="684.0" fitWidth="725.0" layoutX="302.0" layoutY="114.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@oplogo%20(2).png" />
-               </image>
-            </ImageView>
          </children>
       </AnchorPane>
-      <AnchorPane fx:id="projectPane" layoutX="324.0" layoutY="3.0" prefHeight="828.0" prefWidth="1280.0" visible="false">
+      <AnchorPane fx:id="projectPane" layoutX="324.0" layoutY="3.0" prefHeight="720.0" prefWidth="956.0" visible="false">
          <children>
-            <Button layoutY="2.0" mnemonicParsing="false" prefHeight="104.0" prefWidth="1280.0" style="-fx-background-color: #175163;" styleClass="home-headline" stylesheets="@zhome.css" text="Project" textFill="#175163" />
-            <ImageView fitHeight="684.0" fitWidth="725.0" layoutX="327.0" layoutY="98.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@oplogo%20(2).png" />
-               </image>
-            </ImageView>
-            <TableView fx:id="projectTableView" layoutX="45.0" layoutY="225.0" prefHeight="476.0" prefWidth="650.0" style="-fx-background-color: #4CAF50;" styleClass="login-card-log" stylesheets="@zlogin.css">
+            <TableView fx:id="projectTableView" layoutY="98.0" prefHeight="476.0" prefWidth="650.0" style="-fx-background-color: #4CAF50;" styleClass="login-card-log" stylesheets="@zlogin.css">
                <columns>
                   <TableColumn fx:id="projectIdColoum" prefWidth="68.0" text="ID" />
                   <TableColumn fx:id="projectNameColoum" prefWidth="83.199951171875" text="Title" />
@@ -421,9 +407,8 @@
                   <TableColumn fx:id="projectStatusColoum" prefWidth="121.5999755859375" text="STATUS" />
                </columns>
             </TableView>
-            <TextField fx:id="projectSearchField" layoutX="45.0" layoutY="156.0" onKeyPressed="#projectSearchEvent" prefHeight="48.0" prefWidth="650.0" promptText="Search her by id or title" styleClass="rjbox-login" stylesheets="@zlogin.css" />
-            <Separator layoutX="751.0" layoutY="156.0" orientation="VERTICAL" prefHeight="550.0" prefWidth="8.0" />
-            <AnchorPane layoutX="824.0" layoutY="161.0" prefHeight="531.0" prefWidth="366.0" styleClass="login-card-log" stylesheets="@zlogin.css">
+            <TextField fx:id="projectSearchField" layoutX="45.0" layoutY="38.0" onKeyPressed="#projectSearchEvent" prefHeight="48.0" prefWidth="650.0" promptText="Search her by id or title" styleClass="rjbox-login" stylesheets="@zlogin.css" />
+            <AnchorPane layoutX="527.0" layoutY="92.0" prefHeight="531.0" prefWidth="366.0" styleClass="login-card-log" stylesheets="@zlogin.css">
                <children>
                   <Label layoutX="96.0" layoutY="30.0" text="Add/Edit/Delete Panel" textFill="#00ff17" underline="true">
                      <font>
@@ -449,10 +434,9 @@
             </AnchorPane>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="325.0" layoutY="2.0" prefHeight="828.0" prefWidth="1280.0">
+      <AnchorPane layoutX="325.0" layoutY="-1.0" prefHeight="720.0" prefWidth="956.0">
          <children>
-            <Button layoutX="-2.0" layoutY="1.0" mnemonicParsing="false" prefHeight="104.0" prefWidth="1280.0" style="-fx-background-color: #175163;" styleClass="home-headline" stylesheets="@zhome.css" text="Report" textFill="#313b3e" />
-            <AnchorPane layoutX="5.0" layoutY="113.0" prefHeight="308.0" prefWidth="366.0" style="-fx-background-color: #1f1f1f;" stylesheets="@zlogin.css">
+            <AnchorPane layoutX="20.0" layoutY="99.0" prefHeight="278.0" prefWidth="336.0" style="-fx-background-color: #1f1f1f;" stylesheets="@zlogin.css">
                <children>
                   <Label layoutX="50.0" layoutY="67.0" prefHeight="48.0" prefWidth="254.0" styleClass="textField-login" stylesheets="@zlogin.css" text="Date From :" />
                   <DatePicker layoutX="138.0" layoutY="67.0" prefHeight="26.0" prefWidth="150.0" styleClass="textField-login" stylesheets="@zlogin.css" />
@@ -460,7 +444,7 @@
                   <DatePicker layoutX="138.0" layoutY="129.0" prefHeight="26.0" prefWidth="150.0" styleClass="textField-login" stylesheets="@zlogin.css" />
                   <Label layoutX="51.0" layoutY="189.0" prefHeight="48.0" prefWidth="254.0" styleClass="textField-login" stylesheets="@zlogin.css" text="Report Type :" />
                   <ComboBox layoutX="148.0" layoutY="189.0" prefWidth="150.0" styleClass="textField-login" stylesheets="@zlogin.css" />
-                  <Button layoutX="138.0" layoutY="254.0" mnemonicParsing="false" prefHeight="32.0" prefWidth="72.0" text="Button" />
+                  <Button layoutX="141.0" layoutY="242.0" mnemonicParsing="false" prefHeight="32.0" prefWidth="72.0" text="Button" />
                   <Label layoutX="128.0" layoutY="16.0" text="Filter here" textFill="#0efc16">
                      <font>
                         <Font name="Arial Bold Italic" size="19.0" />
@@ -468,7 +452,7 @@
                   </Label>
                </children>
             </AnchorPane>
-            <AnchorPane layoutX="7.0" layoutY="427.0" prefHeight="308.0" prefWidth="366.0" style="-fx-background-color: #1f1f1f;" stylesheets="@zlogin.css">
+            <AnchorPane layoutX="26.0" layoutY="412.0" prefHeight="278.0" prefWidth="324.0" style="-fx-background-color: #1f1f1f;" stylesheets="@zlogin.css">
                <children>
                   <Label layoutX="99.0" layoutY="16.0" text="Summary Panel" textFill="#0efc16">
                      <font>
@@ -517,9 +501,9 @@
                   </Label>
                </children>
             </AnchorPane>
-            <AnchorPane layoutX="451.0" layoutY="123.0" prefHeight="324.0" prefWidth="766.0" style="-fx-background-color: #313b3e;">
+            <AnchorPane layoutX="369.0" layoutY="88.0" prefHeight="324.0" prefWidth="471.0" style="-fx-background-color: #313b3e;">
                <children>
-                  <LineChart layoutX="5.0" layoutY="57.0" prefHeight="236.0" prefWidth="366.0">
+                  <LineChart layoutX="5.0" layoutY="43.0" prefHeight="250.0" prefWidth="366.0">
                     <xAxis>
                       <CategoryAxis side="BOTTOM" />
                     </xAxis>
@@ -529,6 +513,7 @@
                   </LineChart>
                </children>
             </AnchorPane>
+            <FontAwesomeIconView glyphName="STAR" layoutX="500.0" layoutY="565.0" size="25" />
          </children>
       </AnchorPane>
    </children>
