@@ -46,7 +46,7 @@ public class RegistrationController {
     @FXML
     private void initialize() {
         // user types
-        userTypeBox.getItems().setAll("EMPLOYEE","CLIENT");
+        userTypeBox.getItems().setAll("ADMIN","EMPLOYEE","CLIENT");
         showStep1();
     }
 

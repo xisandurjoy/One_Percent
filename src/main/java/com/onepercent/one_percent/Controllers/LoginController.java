@@ -1,138 +1,117 @@
+// src/main/java/com/onepercent/one_percent/Controllers/LoginController.java
 package com.onepercent.one_percent.Controllers;
 
 import com.onepercent.one_percent.HelloApplication;
+import com.onepercent.one_percent.models.User;
+import com.onepercent.one_percent.services.UserService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 
-import java.util.regex.Pattern;
+import java.util.Optional;
 
 public class LoginController {
 
     @FXML private Label emailError;
     @FXML private TextField emailField;
+
     @FXML private Label passwordError;
     @FXML private PasswordField passwordField;
 
-    // আপনার skeleton ছিল ChoiceBox<?>; FXML-এ generics উপেক্ষা করা হয়, তাই কোডে String কাস্ট করছি।
-    @FXML private ChoiceBox<?> roleChoice;
+    // FXML-এ ChoiceBox<?> থাকলে এটি ChoiceBox<String> এ আপডেট করে দিও
+    @FXML private ChoiceBox<String> roleChoice;
 
-    // Practical email regex
-    private static final Pattern EMAIL_RX = Pattern.compile(
-            "^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$",
-            Pattern.CASE_INSENSITIVE
-    );
+    private final UserService userService = new UserService();
 
     @FXML
     private void initialize() {
-        // Role তালিকা সেট করা (generics-safe cast)
         if (roleChoice != null) {
-            @SuppressWarnings("unchecked")
-            ChoiceBox<String> rc = (ChoiceBox<String>) roleChoice;
-            rc.getItems().setAll("Admin", "Employee", "Client");
-            rc.getSelectionModel().selectFirst();
+            roleChoice.getItems().setAll("ADMIN","MANAGER","DESIGNER","EMPLOYEE","CLIENT");
+            // roleChoice.setValue("EMPLOYEE"); // চাইলে ডিফল্ট
         }
-
-        hide(emailError);
-        hide(passwordError);
-
-        // Live validation (optional)
-        if (emailField != null) {
-            emailField.textProperty().addListener((o, ov, nv) -> validateEmail());
-        }
-        if (passwordField != null) {
-            passwordField.textProperty().addListener((o, ov, nv) -> validatePassword());
-        }
+        clearErrors();
     }
 
+    /** Login button → onAction="#loginEvent" */
     @FXML
-    void forgotEvent(MouseEvent event) {
-        HelloApplication.changeScene("forgot");
+    void loginEvent(ActionEvent event) {
+        clearErrors();
+        if (!validateInputs()) return;
+
+        final String email = emailField.getText().trim();
+        final String pass  = passwordField.getText();
+        final String role  = (roleChoice == null) ? null : roleChoice.getValue(); // null হলে role-check স্কিপ
+
+        Optional<User> auth = userService.authenticate(email, pass, role);
+        if (auth.isPresent()) {
+            routeToDashboard(auth.get());
+        } else {
+            showError("Invalid email, password, or role.");
+        }
     }
 
+    /** "Create account" link/label → onMouseClicked="#regEvent" */
     @FXML
     void regEvent(MouseEvent event) {
         HelloApplication.changeScene("registration");
     }
 
+    /** "Forgot password?" link/label → onMouseClicked="#forgotEvent" */
     @FXML
-    void loginEvent(ActionEvent event) {
-        hide(emailError);
-        hide(passwordError);
+    void forgotEvent(MouseEvent event) {
 
-        boolean okEmail = validateEmail();
-        boolean okPass  = validatePassword();
-        if (!okEmail || !okPass) return;
+        HelloApplication.changeScene("forgot");
 
-        String role = getSelectedRole();
-
-        // TODO: এখানে আপনার প্রকৃত Auth/DB যাচাই কল করুন।
-        // ডেমো হিসেবে true ধরা হলো; ব্যর্থ হলে নিচের লাইন আনকমেন্ট করে দিন।
-        // show(passwordError, "Invalid credentials."); return;
-
-        // রোল-ভিত্তিক নেভিগেশন
-        if ("Admin".equals(role)) {
-            HelloApplication.changeScene("admindashboard");
-        } else {
-            HelloApplication.changeScene("welcome");
-        }
+        //showInfo("Forgot Password feature coming soon.");
     }
 
-    // ---------- Helpers ----------
+    /* ---------------- Helpers ---------------- */
 
-    private String getSelectedRole() {
-        if (roleChoice == null) return "Client";
-        @SuppressWarnings("unchecked")
-        ChoiceBox<String> rc = (ChoiceBox<String>) roleChoice;
-        String v = rc.getValue();
-        return v == null ? "Client" : v;
-    }
+    private boolean validateInputs() {
+        boolean ok = true;
 
-    private boolean validateEmail() {
-        if (emailField == null) return true;
         String email = emailField.getText() == null ? "" : emailField.getText().trim();
-        if (email.isEmpty()) {
-            show(emailError, "Email is required.");
-            return false;
+        if (email.isEmpty() || !email.matches("^[\\w._%+-]+@[\\w.-]+\\.[A-Za-z]{2,}$")) {
+            emailError.setText("Enter a valid email");
+            ok = false;
         }
-        if (!EMAIL_RX.matcher(email).matches()) {
-            show(emailError, "Enter a valid email address.");
-            return false;
+
+        String pass = passwordField.getText();
+        if (pass == null || pass.isEmpty()) {
+            passwordError.setText("Password required");
+            ok = false;
         }
-        hide(emailError);
-        return true;
+
+        // রোল বাধ্যতামূলক করলে আনকমেন্ট করো:
+        // if (roleChoice != null && roleChoice.getValue() == null) { showWarn("Select a role"); ok = false; }
+
+        return ok;
     }
 
-    private boolean validatePassword() {
-        if (passwordField == null) return true;
-        String pass = passwordField.getText() == null ? "" : passwordField.getText();
-        if (pass.isEmpty()) {
-            show(passwordError, "Password is required.");
-            return false;
-        }
-        if (pass.length() < 6) {
-            show(passwordError, "Password must be at least 6 characters.");
-            return false;
-        }
-        hide(passwordError);
-        return true;
+    private void clearErrors() {
+        if (emailError != null) emailError.setText("");
+        if (passwordError != null) passwordError.setText("");
     }
 
-    private void show(Label l, String m) {
-        if (l == null) return;
-        l.setText(m == null ? "" : m);
-        l.setManaged(true);
-        l.setVisible(true);
+    private void routeToDashboard(User u) {
+        // তোমার resources/com/onepercent/one_percent/ এ যে FXML আছে তার নাম বসাও:
+        String view;
+        switch (u.getUserType()) {
+            case "ADMIN"    -> view = "admindashboard";
+            case "MANAGER"  -> view = "managerDashboard";
+            case "DESIGNER" -> view = "designerDashboard";
+            case "EMPLOYEE" -> view = "employeeDashboard";
+            case "CLIENT"   -> view = "clientDashboard";
+            default         -> view = "admindashboard"; // fallback
+        }
+        HelloApplication.changeScene(view);
     }
 
-    private void hide(Label l) {
-        if (l == null) return;
-        l.setText("");
-        l.setManaged(false);
-        l.setVisible(false);
+    private void showInfo(String msg) {
+        new Alert(Alert.AlertType.INFORMATION, msg).showAndWait();
+    }
+    private void showError(String msg) {
+        new Alert(Alert.AlertType.ERROR, msg).showAndWait();
     }
 }
