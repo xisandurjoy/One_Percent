@@ -1,6 +1,8 @@
 module com.onepercent.one_percent {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.sql;
+    requires de.jensd.fx.glyphs.fontawesome;
 
 
     opens com.onepercent.one_percent to javafx.fxml;

@@ -1,0 +1,77 @@
+/* === Root Panel === */
+.rootPane {
+    -fx-background-color: linear-gradient(to bottom, #0a0f2c, #1a1f4c);
+    -fx-padding: 20;
+}
+
+/* === Header === */
+.headerLabel {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI Semibold";
+}
+
+.clearButton {
+    -fx-background-color: transparent;
+    -fx-text-fill: #66ccff;
+    -fx-font-size: 19px;
+    -fx-cursor: hand;
+}
+
+.clearButton:hover {
+    -fx-text-fill: #00bfff;
+    -fx-underline: true;
+}
+
+/* === ScrollPane === */
+.scrollPane {
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+/* === VBox for Notifications === */
+.notifContainer {
+    -fx-spacing: 15;
+    -fx-padding: 10;
+
+
+}
+
+/* === Notification Card === */
+.notification-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 6, 0.4, 0, 2);
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s ease-in-out;
+}
+
+.notification-card:hover {
+    -fx-background-color: #e3f2fd;
+    -fx-effect: dropshadow(gaussian, rgba(33, 150, 243, 0.4), 10, 0.8, 0, 3);
+}
+
+/* === Notification Texts === */
+.notif-title {
+    -fx-text-fill: #000000;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI";
+}
+
+.notif-msg {
+    -fx-text-fill: #222222;
+    -fx-font-size: 13.5px;
+    -fx-wrap-text: true;
+    -fx-font-family: "Segoe UI";
+}
+
+.notif-time {
+    -fx-text-fill: #424242;
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+    -fx-font-family: "Consolas";
+    -fx-opacity: 0.9;
+}
