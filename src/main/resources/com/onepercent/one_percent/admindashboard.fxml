@@ -66,7 +66,7 @@
                   </AnchorPane>
                   <AnchorPane layoutX="10.0" layoutY="76.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
                      <children>
-                        <Button fx:id="employeeEvent" layoutX="12.0" layoutY="9.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="276.0" styleClass="EM-box" stylesheets="@zadmin.css" text="EMPLOYEE" textFill="#2d0adc">
+                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#employeeEvent" prefHeight="47.0" prefWidth="276.0" styleClass="EM-box" stylesheets="@zadmin.css" text="EMPLOYEE" textFill="#2d0adc">
                            <font>
                               <Font name="Arial Bold" size="22.0" />
                            </font>
@@ -80,7 +80,7 @@
                   </AnchorPane>
                   <AnchorPane layoutX="10.0" layoutY="143.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
                      <children>
-                        <Button fx:id="projectEvent" layoutX="12.0" layoutY="9.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="276.0" styleClass="PR" stylesheets="@zadmin.css" text="PROJECT" textFill="#2d0adc">
+                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#projectEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PR" stylesheets="@zadmin.css" text="PROJECT" textFill="#2d0adc">
                            <font>
                               <Font name="Arial Bold" size="22.0" />
                            </font>
@@ -94,7 +94,7 @@
                   </AnchorPane>
                   <AnchorPane layoutX="10.0" layoutY="209.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
                      <children>
-                        <Button fx:id="reportEvent" layoutX="12.0" layoutY="9.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="276.0" styleClass="PP" stylesheets="@zadmin.css" text="REPORT" textFill="#2d0adc">
+                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#reportEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PP" stylesheets="@zadmin.css" text="REPORT" textFill="#2d0adc">
                            <font>
                               <Font name="Arial Bold" size="22.0" />
                            </font>
@@ -108,7 +108,7 @@
                   </AnchorPane>
                   <AnchorPane prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
                      <children>
-                        <Button fx:id="settingEvent" layoutX="12.0" layoutY="9.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="276.0" styleClass="PR" stylesheets="@zadmin.css" text="SETTING" textFill="#2d0adc">
+                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#settingEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PR" stylesheets="@zadmin.css" text="SETTING" textFill="#2d0adc">
                            <font>
                               <Font name="Arial Bold" size="22.0" />
                            </font>
@@ -122,7 +122,7 @@
                   </AnchorPane>
                   <AnchorPane layoutX="10.0" layoutY="342.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
                      <children>
-                        <Button fx:id="logOutEvent" layoutX="12.0" layoutY="9.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="276.0" styleClass="PR" stylesheets="@zadmin.css" text="LOG OUT" textFill="#2d0adc">
+                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#logOutEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PR" stylesheets="@zadmin.css" text="LOG OUT" textFill="#2d0adc">
                            <font>
                               <Font name="Arial Bold" size="22.0" />
                            </font>
@@ -263,12 +263,12 @@
                         <Font name="Bell MT Italic" size="18.0" />
                      </font>
                   </Label>
-                  <ImageView fitHeight="32.0" fitWidth="30.0" layoutX="734.0" layoutY="18.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="32.0" fitWidth="30.0" layoutX="722.0" layoutY="18.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@images/clock.png" />
                      </image>
                   </ImageView>
-                  <Label fx:id="labelTime" layoutX="778.0" layoutY="20.0" text="12-12-12">
+                  <Label fx:id="labelTime" layoutX="766.0" layoutY="20.0" text="12-12-12">
                      <font>
                         <Font name="Arial Black" size="22.0" />
                      </font>

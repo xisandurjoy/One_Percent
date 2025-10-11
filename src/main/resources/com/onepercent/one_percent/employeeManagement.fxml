@@ -16,128 +16,6 @@
 
 <AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.onepercent.one_percent.Controllers.EmployeeManagementController">
    <children>
-      <AnchorPane layoutX="1.0" prefHeight="720.0" prefWidth="324.0" styleClass="sidebar" stylesheets="@zadmin.css">
-         <children>
-            <ImageView fitHeight="116.0" fitWidth="114.0" layoutX="105.0" layoutY="33.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@images/user.png" />
-               </image>
-            </ImageView>
-            <Label layoutX="116.0" layoutY="159.0" prefHeight="14.0" prefWidth="92.0" text="Welcome">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <Label layoutX="124.0" layoutY="174.0" text="Admin">
-               <font>
-                  <Font size="24.0" />
-               </font>
-            </Label>
-            <Separator layoutX="62.0" layoutY="215.0" prefWidth="200.0" />
-            <VBox layoutX="11.0" layoutY="227.0" prefHeight="465.0" prefWidth="311.0" styleClass="sidebar" stylesheets="@zadmin.css">
-               <children>
-                  <AnchorPane prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
-                     <children>
-                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#HomeEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PP" stylesheets="@zadmin.css" text="HOME" textFill="#2d1aff">
-                           <font>
-                              <Font name="Arial Bold" size="15.0" />
-                           </font>
-                        </Button>
-                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/home.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-                  <AnchorPane layoutX="10.0" layoutY="10.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
-                     <children>
-                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#clientEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PP" stylesheets="@zadmin.css" text="CLIENT" textFill="#2d0adc">
-                           <font>
-                              <Font name="Arial Bold" size="22.0" />
-                           </font>
-                        </Button>
-                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/clientblue.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-                  <AnchorPane layoutX="10.0" layoutY="76.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
-                     <children>
-                        <Button fx:id="employeeEvent" layoutX="12.0" layoutY="9.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="276.0" styleClass="EM-box" stylesheets="@zadmin.css" text="EMPLOYEE" textFill="#2d0adc">
-                           <font>
-                              <Font name="Arial Bold" size="22.0" />
-                           </font>
-                        </Button>
-                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/clientblue1.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-                  <AnchorPane layoutX="10.0" layoutY="143.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
-                     <children>
-                        <Button fx:id="projectEvent" layoutX="12.0" layoutY="9.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="276.0" styleClass="PR" stylesheets="@zadmin.css" text="PROJECT" textFill="#2d0adc">
-                           <font>
-                              <Font name="Arial Bold" size="22.0" />
-                           </font>
-                        </Button>
-                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/projectblue.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-                  <AnchorPane layoutX="10.0" layoutY="209.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
-                     <children>
-                        <Button fx:id="reportEvent" layoutX="12.0" layoutY="9.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="276.0" styleClass="PP" stylesheets="@zadmin.css" text="REPORT" textFill="#2d0adc">
-                           <font>
-                              <Font name="Arial Bold" size="22.0" />
-                           </font>
-                        </Button>
-                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/report-color.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-                  <AnchorPane prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
-                     <children>
-                        <Button fx:id="settingEvent" layoutX="12.0" layoutY="9.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="276.0" styleClass="PR" stylesheets="@zadmin.css" text="SETTING" textFill="#2d0adc">
-                           <font>
-                              <Font name="Arial Bold" size="22.0" />
-                           </font>
-                        </Button>
-                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/SETTING.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-                  <AnchorPane layoutX="10.0" layoutY="342.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
-                     <children>
-                        <Button fx:id="logOutEvent" layoutX="12.0" layoutY="9.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="276.0" styleClass="PR" stylesheets="@zadmin.css" text="LOG OUT" textFill="#2d0adc">
-                           <font>
-                              <Font name="Arial Bold" size="22.0" />
-                           </font>
-                        </Button>
-                        <ImageView fitHeight="32.0" fitWidth="66.0" layoutX="64.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/LG.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-               </children>
-            </VBox>
-         </children>
-      </AnchorPane>
       <AnchorPane fx:id="employeePane" layoutX="323.0" prefHeight="720.0" prefWidth="956.0" style="-fx-background-color: #ffffff;">
          <children>
             <AnchorPane layoutX="36.0" layoutY="337.0" prefHeight="377.0" prefWidth="908.0" style="-fx-background-color: #c733b0; -fx-background-radius: 30;">
@@ -248,6 +126,128 @@
                   <Button fx:id="employeeDeleteButton" layoutX="191.0" layoutY="473.0" mnemonicParsing="false" onAction="#employeeDeleteEvent" prefHeight="26.0" prefWidth="53.0" style="-fx-background-color: #dc2020;" text="Delete" visible="false" />
                </children>
             </AnchorPane>
+         </children>
+      </AnchorPane>
+      <AnchorPane prefHeight="720.0" prefWidth="324.0" styleClass="sidebar" stylesheets="@zadmin.css">
+         <children>
+            <ImageView fitHeight="116.0" fitWidth="114.0" layoutX="105.0" layoutY="33.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/user.png" />
+               </image>
+            </ImageView>
+            <Label layoutX="116.0" layoutY="159.0" prefHeight="14.0" prefWidth="92.0" text="Welcome">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label layoutX="124.0" layoutY="174.0" text="Admin">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Label>
+            <Separator layoutX="62.0" layoutY="215.0" prefWidth="200.0" />
+            <VBox layoutX="11.0" layoutY="227.0" prefHeight="465.0" prefWidth="311.0" styleClass="sidebar" stylesheets="@zadmin.css">
+               <children>
+                  <AnchorPane prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
+                     <children>
+                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#HomeEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PP" stylesheets="@zadmin.css" text="HOME" textFill="#2d1aff">
+                           <font>
+                              <Font name="Arial Bold" size="15.0" />
+                           </font>
+                        </Button>
+                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/home.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane layoutX="10.0" layoutY="10.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
+                     <children>
+                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#clientEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PP" stylesheets="@zadmin.css" text="CLIENT" textFill="#2d0adc">
+                           <font>
+                              <Font name="Arial Bold" size="22.0" />
+                           </font>
+                        </Button>
+                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/clientblue.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane layoutX="10.0" layoutY="76.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
+                     <children>
+                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#employeeEvent" prefHeight="47.0" prefWidth="276.0" styleClass="EM-box" stylesheets="@zadmin.css" text="EMPLOYEE" textFill="#2d0adc">
+                           <font>
+                              <Font name="Arial Bold" size="22.0" />
+                           </font>
+                        </Button>
+                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/clientblue1.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane layoutX="10.0" layoutY="143.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
+                     <children>
+                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#projectEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PR" stylesheets="@zadmin.css" text="PROJECT" textFill="#2d0adc">
+                           <font>
+                              <Font name="Arial Bold" size="22.0" />
+                           </font>
+                        </Button>
+                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/projectblue.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane layoutX="10.0" layoutY="209.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
+                     <children>
+                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#reportEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PP" stylesheets="@zadmin.css" text="REPORT" textFill="#2d0adc">
+                           <font>
+                              <Font name="Arial Bold" size="22.0" />
+                           </font>
+                        </Button>
+                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/report-color.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
+                     <children>
+                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#settingEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PR" stylesheets="@zadmin.css" text="SETTING" textFill="#2d0adc">
+                           <font>
+                              <Font name="Arial Bold" size="22.0" />
+                           </font>
+                        </Button>
+                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/SETTING.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane layoutX="10.0" layoutY="342.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
+                     <children>
+                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#logOutEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PR" stylesheets="@zadmin.css" text="LOG OUT" textFill="#2d0adc">
+                           <font>
+                              <Font name="Arial Bold" size="22.0" />
+                           </font>
+                        </Button>
+                        <ImageView fitHeight="32.0" fitWidth="66.0" layoutX="64.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/LG.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </AnchorPane>
+               </children>
+            </VBox>
          </children>
       </AnchorPane>
    </children>

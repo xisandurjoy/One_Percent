@@ -1,188 +1,176 @@
 package com.onepercent.one_percent.Controllers;
 
 import com.onepercent.one_percent.HelloApplication;
+import com.onepercent.one_percent.models.User;
+import com.onepercent.one_percent.services.UserService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.control.Alert;
+import javafx.scene.layout.AnchorPane;
+import javafx.stage.FileChooser;
+import javafx.scene.control.TextInputControl;
 
-import java.util.regex.Pattern;
+import java.io.File;
 
 public class RegistrationController {
 
-    @FXML private Label confirmPassError;
-    @FXML private PasswordField confirmPasswordField;
+    // Error labels
+    @FXML private Label addressError, confirmPassError, emailError, fileError, nameError, passError, phoneError, userTypeError;
 
-    @FXML private Label emailError;
+    // Step-1 fields
+    @FXML private TextField namField;
     @FXML private TextField emailField;
-
-    @FXML private TextField namField; // তোমার skeleton-এ যেভাবে আছে, সেভাবেই রেখেছি
-    @FXML private Label nameError;
-
-    @FXML private Label passError;
     @FXML private PasswordField passwordField;
+    @FXML private PasswordField confirmPasswordField;
+    @FXML private ChoiceBox<String> userTypeBox;   // FXML-এও String বানাও
 
-    @FXML private ChoiceBox<?> userTypeBox; // Admin / Employee / Client
-    @FXML private Label userTypeError;
+    // Step-2 fields
+    @FXML private TextField phoneField;
+    @FXML private TextField companyField;
+    @FXML private TextField addressField;
+    @FXML private TextField deptField;
+    @FXML private ImageView profileImage;
 
-    private static final Pattern EMAIL_RX = Pattern.compile(
-            "^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$",
-            Pattern.CASE_INSENSITIVE
-    );
+    // Step panes
+    @FXML private AnchorPane step1Anchorpane;
+    @FXML private AnchorPane step2Anchorpane;
+
+    // Services / state
+    private final UserService userService = new UserService();
+    private final User pendingUser = new User();   // Step-1 cache
+    private String selectedImagePath = null;
 
     @FXML
     private void initialize() {
-        // ChoiceBox<?> -> ChoiceBox<String> কাস্ট করে আইটেম সেট করা
-        if (userTypeBox != null) {
-            @SuppressWarnings("unchecked")
-            ChoiceBox<String> cb = (ChoiceBox<String>) userTypeBox;
-            cb.getItems().setAll("Admin", "Employee", "Client");
-            cb.getSelectionModel().select("Client");
-        }
-
-        // শুরুতে সব এরর হাইড
-        hide(nameError); hide(emailError); hide(passError); hide(confirmPassError); hide(userTypeError);
-
-        // Optional: লাইভ ভ্যালিডেশন
-        if (namField != null) namField.textProperty().addListener((o, ov, nv) -> validateName());
-        if (emailField != null) emailField.textProperty().addListener((o, ov, nv) -> validateEmail());
-        if (passwordField != null) passwordField.textProperty().addListener((o, ov, nv) -> validatePassword());
-        if (confirmPasswordField != null) confirmPasswordField.textProperty().addListener((o, ov, nv) -> validateConfirmPassword());
+        // user types
+        userTypeBox.getItems().setAll("EMPLOYEE","CLIENT");
+        showStep1();
     }
+
+    /* ---------------- Step switching ---------------- */
+    private void showStep1() {
+        step1Anchorpane.setVisible(true);  step1Anchorpane.setManaged(true);
+        step2Anchorpane.setVisible(false); step2Anchorpane.setManaged(false);
+    }
+    private void showStep2() {
+        step1Anchorpane.setVisible(false); step1Anchorpane.setManaged(false);
+        step2Anchorpane.setVisible(true);  step2Anchorpane.setManaged(true);
+    }
+
+    /* ---------------- Events ---------------- */
+    @FXML
+    void backEvent(ActionEvent event) { showStep1(); }
 
     @FXML
     void goToLoginEvent(MouseEvent event) {
         HelloApplication.changeScene("login");
     }
 
+    /** Step-1 → Next বোতনের হ্যান্ডলার (FXML-এ onAction bind করো) */
+    @FXML
+    void nextEvent(ActionEvent event) {
+        clearErrors();
+        if (!validateStep1()) return;
+
+        // cache step-1
+        pendingUser.setName(namField.getText().trim());
+        pendingUser.setEmail(emailField.getText().trim());
+        // username আলাদা না থাকলে email-ই ব্যবহার করো:
+        pendingUser.setUsername(emailField.getText().trim());
+        pendingUser.setPassword(passwordField.getText());  // plain (MVP)
+        pendingUser.setUserType(userTypeBox.getValue());
+
+        showStep2();
+    }
+
+    @FXML
+    void uploadImage(ActionEvent event) {
+        FileChooser fc = new FileChooser();
+        fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("Images", "*.png","*.jpg","*.jpeg"));
+        File f = fc.showOpenDialog(profileImage.getScene().getWindow());
+        if (f != null) {
+            selectedImagePath = f.getAbsolutePath();
+            profileImage.setImage(new Image(f.toURI().toString()));
+            fileError.setText("");
+        }
+    }
+
     @FXML
     void registerEvent(ActionEvent event) {
-        // আগের এরর ক্লিয়ার
-        hide(nameError); hide(emailError); hide(passError); hide(confirmPassError); hide(userTypeError);
+        clearErrors();
+        if (!validateStep2()) return;
 
+        pendingUser.setPhone(safe(phoneField));
+        pendingUser.setCompany(safe(companyField));
+        pendingUser.setAddress(safe(addressField));
+        pendingUser.setDept(safe(deptField));
+        pendingUser.setProfileImagePath(selectedImagePath);
+
+        boolean ok = userService.register(pendingUser);
+        if (ok) {
+            new Alert(Alert.AlertType.INFORMATION, "Registration successful! Please login.").showAndWait();
+            HelloApplication.changeScene("login");
+        } else {
+            new Alert(Alert.AlertType.ERROR, "Registration failed. Email/Username may already exist.").showAndWait();
+        }
+    }
+
+    /* ---------------- Validation ---------------- */
+    private boolean validateStep1() {
         boolean ok = true;
 
-        if (!validateName()) ok = false;
-        if (!validateEmail()) ok = false;
-        if (!validatePassword()) ok = false;
-        if (!validateConfirmPassword()) ok = false;
-        if (!validateUserType()) ok = false;
+        if (isEmpty(namField)) { nameError.setText("Required"); ok = false; }
 
-        if (!ok) return;
-
-        // TODO: এখানে তোমার backend/DB-তে user সেভ করার কল দাও
-        // saveUser(namField.getText().trim(), emailField.getText().trim(), passwordField.getText(), getSelectedRole());
-
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setTitle("Registration");
-        a.setHeaderText(null);
-        a.setContentText("Account created successfully. Please login.");
-        a.showAndWait();
-
-        HelloApplication.changeScene("login");
-    }
-
-    // ---------- Validation helpers ----------
-
-    private boolean validateName() {
-        if (namField == null) return true;
-        String name = safeTrim(namField.getText());
-        if (name.isEmpty()) {
-            show(nameError, "Name is required.");
-            return false;
+        String email = emailField.getText().trim();
+        if (email.isEmpty() || !email.matches("^[\\w._%+-]+@[\\w.-]+\\.[A-Za-z]{2,}$")) {
+            emailError.setText("Invalid email"); ok = false;
         }
-        hide(nameError);
-        return true;
+
+        String p1 = passwordField.getText();
+        String p2 = confirmPasswordField.getText();
+        if (p1.length() < 6) { passError.setText("Min 6 chars"); ok = false; }
+        if (!p1.equals(p2)) { confirmPassError.setText("Passwords do not match"); ok = false; }
+
+        if (userTypeBox.getValue() == null) { userTypeError.setText("Select user type"); ok = false; }
+
+        return ok;
     }
 
-    private boolean validateEmail() {
-        if (emailField == null) return true;
-        String email = safeTrim(emailField.getText());
-        if (email.isEmpty()) {
-            show(emailError, "Email is required.");
-            return false;
+    private boolean validateStep2() {
+        boolean ok = true;
+
+        String phone = phoneField.getText().trim();
+        if (!phone.isEmpty() && !phone.matches("^[+]?\\d{6,15}$")) {
+            phoneError.setText("Invalid phone"); ok = false;
         }
-        if (!EMAIL_RX.matcher(email).matches()) {
-            show(emailError, "Enter a valid email address.");
-            return false;
+
+        if (isEmpty(addressField)) { addressError.setText("Address required"); ok = false; }
+
+        // Employee/Designer হলে dept রাখা ভালো:
+        String type = userTypeBox.getValue();
+        if ("EMPLOYEE".equals(type) || "DESIGNER".equals(type)) {
+            if (isEmpty(deptField)) {
+                // চাইলে আলাদা deptError লেবেল রাখো; আপাতত alert দিচ্ছি
+                new Alert(Alert.AlertType.WARNING, "Please enter Department for this user type.").showAndWait();
+                ok = false;
+            }
         }
-        hide(emailError);
-        return true;
+        return ok;
     }
 
-    private boolean validatePassword() {
-        if (passwordField == null) return true;
-        String pass = passwordField.getText() == null ? "" : passwordField.getText();
-        if (pass.isEmpty()) {
-            show(passError, "Password is required.");
-            return false;
-        }
-        if (pass.length() < 6) {
-            show(passError, "Password must be at least 6 characters.");
-            return false;
-        }
-        hide(passError);
-        return true;
+    /* ---------------- Helpers ---------------- */
+    private void clearErrors() {
+        nameError.setText(""); emailError.setText(""); passError.setText("");
+        confirmPassError.setText(""); userTypeError.setText("");
+        phoneError.setText(""); addressError.setText(""); fileError.setText("");
     }
-
-    private boolean validateConfirmPassword() {
-        if (confirmPasswordField == null || passwordField == null) return true;
-        String pass = passwordField.getText() == null ? "" : passwordField.getText();
-        String cpass = confirmPasswordField.getText() == null ? "" : confirmPasswordField.getText();
-        if (cpass.isEmpty()) {
-            show(confirmPassError, "Confirm your password.");
-            return false;
-        }
-        if (!cpass.equals(pass)) {
-            show(confirmPassError, "Passwords do not match.");
-            return false;
-        }
-        hide(confirmPassError);
-        return true;
+    private boolean isEmpty(TextInputControl c) {
+        return c == null || c.getText() == null || c.getText().trim().isEmpty();
     }
-
-    private boolean validateUserType() {
-        if (userTypeBox == null) return true;
-        @SuppressWarnings("unchecked")
-        ChoiceBox<String> cb = (ChoiceBox<String>) userTypeBox;
-        String role = cb.getValue();
-        if (role == null || role.isEmpty()) {
-            show(userTypeError, "Select a user type.");
-            return false;
-        }
-        hide(userTypeError);
-        return true;
-    }
-
-    private String getSelectedRole() {
-        if (userTypeBox == null) return "Client";
-        @SuppressWarnings("unchecked")
-        ChoiceBox<String> cb = (ChoiceBox<String>) userTypeBox;
-        String v = cb.getValue();
-        return v == null ? "Client" : v;
-    }
-
-    // ---------- UI helpers ----------
-
-    private void show(Label l, String m) {
-        if (l == null) return;
-        l.setText(m == null ? "" : m);
-        l.setManaged(true);
-        l.setVisible(true);
-    }
-
-    private void hide(Label l) {
-        if (l == null) return;
-        l.setText("");
-        l.setManaged(false);
-        l.setVisible(false);
-    }
-
-    private String safeTrim(String s) {
-        return s == null ? "" : s.trim();
+    private String safe(TextInputControl c) {
+        return c == null || c.getText() == null ? "" : c.getText().trim();
     }
 }

@@ -36,7 +36,7 @@
     -fx-background-radius: 15;           /* Curve radius for background */
     -fx-padding: 5 10 5 10;              /* Padding inside ChoiceBox */
     -fx-font-size: 14px;                 /* Font size */
-    -fx-text-fill: #333333;              /* Text color */
+    -fx-text-fill: #ffffff;              /* Text color */
 }
 .employee-edit-box {
     -fx-background-color: #2b2b2b;      /* Background color */

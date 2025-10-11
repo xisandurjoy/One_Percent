@@ -26,52 +26,108 @@
          </font></Label>
       <Label text="Label" />
       <Separator layoutX="561.0" layoutY="81.0" orientation="VERTICAL" prefHeight="622.0" prefWidth="28.0" styleClass="forgotHober" />
-      <AnchorPane layoutX="651.0" layoutY="78.0" prefHeight="461.0" prefWidth="354.0" styleClass="login-card-log">
+      <AnchorPane fx:id="step1Anchorpane" layoutX="649.0" layoutY="40.0" prefHeight="649.0" prefWidth="354.0" styleClass="login-card-log">
          <children>
             <Label layoutX="52.0" layoutY="14.0" text="Create New Account" textFill="#17cf51">
                <font>
                   <Font name="Arial Bold" size="24.0" />
                </font>
             </Label>
-            <Label layoutX="68.0" layoutY="58.0" text="Name :" textFill="WHITE">
+            <Label layoutX="68.0" layoutY="89.0" text="Name :" textFill="WHITE">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField fx:id="namField" layoutX="61.0" layoutY="79.0" prefHeight="42.0" prefWidth="215.0" styleClass="choice-box-login" />
-            <Label layoutX="70.0" layoutY="139.0" text="Email :" textFill="WHITE">
+            <TextField fx:id="namField" layoutX="61.0" layoutY="110.0" prefHeight="42.0" prefWidth="215.0" styleClass="choice-box-login" />
+            <Label layoutX="70.0" layoutY="170.0" text="Email :" textFill="WHITE">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField fx:id="emailField" layoutX="61.0" layoutY="160.0" prefHeight="42.0" prefWidth="215.0" styleClass="choice-box-login" />
-            <Label layoutX="70.0" layoutY="220.0" text="Password :" textFill="WHITE">
+            <TextField fx:id="emailField" layoutX="61.0" layoutY="191.0" prefHeight="42.0" prefWidth="215.0" styleClass="choice-box-login" />
+            <Label layoutX="70.0" layoutY="251.0" text="Password :" textFill="WHITE">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <PasswordField fx:id="passwordField" layoutX="61.0" layoutY="241.0" prefHeight="42.0" prefWidth="215.0" styleClass="choice-box-login" />
-            <Label layoutX="70.0" layoutY="299.0" text="Confirm Password :" textFill="WHITE">
+            <PasswordField fx:id="passwordField" layoutX="61.0" layoutY="272.0" prefHeight="42.0" prefWidth="215.0" styleClass="choice-box-login" />
+            <Label layoutX="70.0" layoutY="330.0" text="Confirm Password :" textFill="WHITE">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <PasswordField fx:id="confirmPasswordField" layoutX="61.0" layoutY="321.0" prefHeight="41.0" prefWidth="215.0" styleClass="choice-box-login" />
-            <Label layoutX="70.0" layoutY="378.0" text="User type :" textFill="WHITE">
+            <PasswordField fx:id="confirmPasswordField" layoutX="61.0" layoutY="352.0" prefHeight="41.0" prefWidth="215.0" styleClass="choice-box-login" />
+            <Label layoutX="70.0" layoutY="409.0" text="User type :" textFill="WHITE">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <ChoiceBox fx:id="userTypeBox" layoutX="61.0" layoutY="402.0" prefHeight="20.0" prefWidth="215.0" styleClass="rjbox-login" stylesheets="@zlogin.css" />
-            <Button layoutX="121.0" layoutY="464.0" mnemonicParsing="false" onAction="#registerEvent" styleClass="login-button-zlog" text="Register" />
-            <Label layoutX="68.0" layoutY="522.0" styleClass="label-footer" text="Already have an account?" />
-            <Label layoutX="205.0" layoutY="521.0" onMouseClicked="#goToLoginEvent" prefHeight="10.0" prefWidth="59.0" styleClass="forgotLink" text="Login here." textFill="#1c7ff7" underline="true" />
-            <Label layoutX="61.0" layoutY="552.0" styleClass="label-footer" text="© 2025 One Percent. All Rights Reserved." />
-            <Label fx:id="nameError" layoutX="72.0" layoutY="120.0" textFill="#ff0f0f" />
-            <Label fx:id="emailError" layoutX="74.0" layoutY="200.0" textFill="#ff0f0f" />
-            <Label fx:id="passError" layoutX="72.0" layoutY="281.0" textFill="#ff0f0f" />
-            <Label fx:id="confirmPassError" layoutX="73.0" layoutY="360.0" textFill="#ff0f0f" />
-            <Label fx:id="userTypeError" layoutX="76.0" layoutY="439.0" textFill="#ff0f0f" />
+            <ChoiceBox fx:id="userTypeBox" layoutX="61.0" layoutY="433.0" prefHeight="20.0" prefWidth="215.0" styleClass="rjbox-login" stylesheets="@zlogin.css" />
+            <Button layoutX="124.0" layoutY="495.0" mnemonicParsing="false" onAction="#nextEvent" styleClass="login-button-zlog" text="NEXT" />
+            <Label layoutX="68.0" layoutY="553.0" styleClass="label-footer" text="Already have an account?" />
+            <Label layoutX="205.0" layoutY="552.0" onMouseClicked="#goToLoginEvent" prefHeight="10.0" prefWidth="59.0" styleClass="forgotLink" text="Login here." textFill="#1c7ff7" underline="true" />
+            <Label layoutX="61.0" layoutY="583.0" styleClass="label-footer" text="© 2025 One Percent. All Rights Reserved." />
+            <Label fx:id="nameError" layoutX="83.0" layoutY="152.0" textFill="#ff0f0f" />
+            <Label fx:id="emailError" layoutX="80.0" layoutY="232.0" prefHeight="18.0" prefWidth="146.0" textFill="#ff0f0f" />
+            <Label fx:id="passError" layoutX="80.0" layoutY="314.0" textFill="#ff0f0f" />
+            <Label fx:id="confirmPassError" layoutX="84.0" layoutY="393.0" textFill="#ff0f0f" />
+            <Label fx:id="userTypeError" layoutX="84.0" layoutY="473.0" textFill="#ff0f0f" />
+            <Label layoutX="140.0" layoutY="52.0" text="STEP-1" textFill="WHITE">
+               <font>
+                  <Font name="Arial Bold Italic" size="16.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="step2Anchorpane" layoutX="667.0" layoutY="38.0" prefHeight="649.0" prefWidth="354.0" styleClass="login-card-log" visible="false">
+         <children>
+            <Label layoutX="52.0" layoutY="14.0" text="Create New Account" textFill="#17cf51">
+               <font>
+                  <Font name="Arial Bold" size="24.0" />
+               </font>
+            </Label>
+            <Label layoutX="68.0" layoutY="89.0" text="Phone :" textFill="WHITE">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <TextField fx:id="phoneField" layoutX="61.0" layoutY="110.0" prefHeight="42.0" prefWidth="215.0" styleClass="choice-box-login" />
+            <Label layoutX="70.0" layoutY="170.0" text="Company (if client) :" textFill="WHITE">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <TextField fx:id="companyField" layoutX="61.0" layoutY="191.0" prefHeight="42.0" prefWidth="215.0" styleClass="choice-box-login" />
+            <Label layoutX="70.0" layoutY="251.0" text="Dept (if employee) :" textFill="WHITE">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label layoutX="70.0" layoutY="330.0" text="Adress :" textFill="WHITE">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label layoutX="70.0" layoutY="409.0" text="Profile picture :" textFill="WHITE">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Button layoutX="185.0" layoutY="517.0" mnemonicParsing="false" onAction="#registerEvent" styleClass="login-button-zlog" text="Register" />
+            <Label layoutX="67.0" layoutY="584.0" styleClass="label-footer" text="© 2025 One Percent. All Rights Reserved." />
+            <Label fx:id="phoneError" layoutX="72.0" layoutY="151.0" textFill="#ff0f0f" />
+            <Label fx:id="addressError" layoutX="73.0" layoutY="391.0" textFill="#ff0f0f" />
+            <Label fx:id="fileError" layoutX="101.0" layoutY="483.0" textFill="#ff0f0f" />
+            <Label layoutX="140.0" layoutY="52.0" text="STEP-2" textFill="WHITE">
+               <font>
+                  <Font name="Arial Bold Italic" size="16.0" />
+               </font>
+            </Label>
+            <ImageView fx:id="profileImage" fitHeight="76.0" fitWidth="94.0" layoutX="205.0" layoutY="429.0" pickOnBounds="true" preserveRatio="true" style="-fx-view-order: #ffffff;" />
+            <Button layoutX="89.0" layoutY="454.0" mnemonicParsing="false" onAction="#uploadImage" text="Choose file" />
+            <Button layoutX="78.0" layoutY="515.0" mnemonicParsing="false" onAction="#backEvent" prefHeight="41.0" prefWidth="82.0" style="-fx-background-color: #d70505;" styleClass="login-button-zlog" text="Back" textFill="#d70505" />
+            <TextField fx:id="deptField" layoutX="61.0" layoutY="272.0" prefHeight="42.0" prefWidth="215.0" styleClass="choice-box-login" />
+            <TextField fx:id="addressField" layoutX="61.0" layoutY="351.0" prefHeight="42.0" prefWidth="215.0" styleClass="choice-box-login" />
          </children>
       </AnchorPane>
    </children>
