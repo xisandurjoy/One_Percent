@@ -1,7 +1,8 @@
 package com.onepercent.one_percent.Controllers;
 
-import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
-import javafx.beans.property.ReadOnlyStringWrapper;
+import com.onepercent.one_percent.HelloApplication;
+import com.onepercent.one_percent.models.Client;
+import com.onepercent.one_percent.services.ClientService;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -9,243 +10,332 @@ import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.stage.FileChooser;
 
+import java.io.File;
+import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
-@SuppressWarnings("unchecked")
 public class ClientManagementController {
 
-    // ---------- Panes / Cards ----------
+    /* ------------ Panes (FXML names kept as-is) ------------ */
     @FXML private AnchorPane ClientAddPane;
-    @FXML private AnchorPane clientPane;
+    @FXML private AnchorPane viewDetailPane;
 
-    // ---------- Inputs ----------
-    @FXML private TextField idField, nameField, emailField, statusField, clientSearchField;
-    @FXML private ComboBox<?> clientFilterBox;
+    /* ------------ Add/Edit form fields (FXML names kept as-is) ------------ */
+    @FXML private TextField addIdField;
+    @FXML private TextField addNameField;
+    @FXML private TextField addEmailField;
+    @FXML private TextField addPhonField;     // FXML typo kept as-is
+    @FXML private TextField addCompanyField;
+    @FXML private TextField addAddressField;
+    @FXML private TextField addStatusField;
+    @FXML private ImageView addImageView;
 
-    // ---------- Table ----------
-    @FXML private TableView<?> clientTable;
-    @FXML private TableColumn<?, ?> idclientColoum, nameClientColoum, emailClientColoum, statusClientColoum, clientActioncoloum;
+    /* ------------ View details labels (FXML names kept as-is) ------------ */
+    @FXML private Label viewNameLabel;
+    @FXML private Label viewEmailLabel;
+    @FXML private Label viewPhoneLabel;
+    @FXML private Label viewCompanyLabel;
+    @FXML private Label viewAddressLabel;
+    @FXML private Label viewStatusLabel;
+    @FXML private Label viewRecentActivitiesLabel;
+    @FXML private ImageView viewImageshow;    // FXML name kept as-is
 
-    // ---------- Buttons / Icons ----------
-    @FXML private Button addButton, editButton, deleteButton;
-    @FXML private FontAwesomeIconView clientNotificationFont;
+    /* ------------ Table & columns (FXML names kept as-is) ------------ */
+    @FXML private TableView<Client> clientTable;
+    @FXML private TableColumn<Client, Number> clientIdColoum;      // kept
+    @FXML private TableColumn<Client, String> clientNameColoum;    // kept
+    @FXML private TableColumn<Client, String> clientEmailColoum;   // kept
+    @FXML private TableColumn<Client, String> clientPhoneColoum;   // kept
+    @FXML private TableColumn<Client, String> clientStatuscoloum;  // kept
 
-    // ---------- Stats labels ----------
-    @FXML private Label clientTotalclientLabel, clientPendingLabel, clientActiveProjectLabel;
+    /* ------------ Top stats / search / filter (FXML names kept as-is) ------------ */
+    @FXML private Label clientTotalclientLabel; // kept
+    @FXML private Label clientActiveProjectLabel;
+    @FXML private Label clientPendingLabel;
+    @FXML private TextField clientSearchField;
+    @FXML private ComboBox<String> clientFilterBox;
 
-    // ---------- Nav (if wired in FXML) ----------
-    @FXML private Button /*optional*/ reportEvent, settingEvent;
+    /* ------------ Internal state (refactored / conventional) ------------ */
+    private final ClientService clientService = new ClientService();
+    private final ObservableList<Client> masterList = FXCollections.observableArrayList();
+    private FilteredList<Client> filteredList;
+    private SortedList<Client> sortedList;
 
-    // ---------- Data ----------
-    private final ObservableList<Client> clients = FXCollections.observableArrayList();
-    private FilteredList<Client> clientFiltered;
+    private String pickedImagePath = null;     // form image path
+    private Client currentViewedClient = null; // which client is shown in view pane
 
-    // ---------- Model ----------
-    public static class Client {
-        public final String id, name, email, status;
-        public Client(String id, String name, String email, String status) {
-            this.id = ns(id); this.name = ns(name); this.email = ns(email); this.status = ns(status);
-        }
-        private static String ns(String s){ return s == null ? "" : s.trim(); }
-    }
-
-    // ================================= INIT =================================
+    /* ===================== Initialize ===================== */
     @FXML
     private void initialize() {
-        // Table setup
-        setupClientTable();
+        // hide both panes initially
+        hidePane(ClientAddPane);
+        hidePane(viewDetailPane);
 
-        // Filter combo
-        setupClientFilterBox();
+        // table column bindings
+        clientIdColoum.setCellValueFactory(d -> d.getValue().idProperty());
+        clientNameColoum.setCellValueFactory(d -> d.getValue().nameProperty());
+        clientEmailColoum.setCellValueFactory(d -> d.getValue().emailProperty());
+        clientPhoneColoum.setCellValueFactory(d -> d.getValue().phoneProperty());
+        clientStatuscoloum.setCellValueFactory(d -> d.getValue().statusProperty());
 
-        // Seed demo data (remove in prod)
-        clients.setAll(
-                new Client("C-001", "Alice", "alice@mail.com", "Active"),
-                new Client("C-002", "Bob", "bob@mail.com", "Pending"),
-                new Client("C-003", "Charlie", "charlie@mail.com", "Blocked"),
-                new Client("C-004", "Diana", "diana@mail.com", "Active")
-        );
-        refreshClientStats();
-    }
+        // load data
+        reloadTable();
 
-    private void setupClientTable() {
-        if (clientTable == null) return;
-        TableView<Client> tv = (TableView<Client>) clientTable;
+        // search/filter setup
+        filteredList = new FilteredList<>(masterList, _c -> true);
+        sortedList = new SortedList<>(filteredList);
+        sortedList.comparatorProperty().bind(clientTable.comparatorProperty());
+        clientTable.setItems(sortedList);
 
-        TableColumn<Client, String> cId    = (TableColumn<Client, String>) idclientColoum;
-        TableColumn<Client, String> cName  = (TableColumn<Client, String>) nameClientColoum;
-        TableColumn<Client, String> cEmail = (TableColumn<Client, String>) emailClientColoum;
-        TableColumn<Client, String> cStat  = (TableColumn<Client, String>) statusClientColoum;
+        if (clientFilterBox != null) {
+            clientFilterBox.setItems(FXCollections.observableArrayList(
+                    "All", "Client", "Prospect", "Active", "Paused", "Archived"
+            ));
+            clientFilterBox.getSelectionModel().selectFirst();
+            clientFilterBox.valueProperty().addListener((obs, oldVal, newVal) -> applyFilter());
+        }
 
-        if (cId != null)    cId.setCellValueFactory(cd -> new ReadOnlyStringWrapper(cd.getValue().id));
-        if (cName != null)  cName.setCellValueFactory(cd -> new ReadOnlyStringWrapper(cd.getValue().name));
-        if (cEmail != null) cEmail.setCellValueFactory(cd -> new ReadOnlyStringWrapper(cd.getValue().email));
-        if (cStat != null)  cStat.setCellValueFactory(cd -> new ReadOnlyStringWrapper(cd.getValue().status));
-
-        // Filtering + sorting
-        clientFiltered = new FilteredList<>(clients, x -> true);
-        SortedList<Client> sorted = new SortedList<>(clientFiltered);
-        sorted.comparatorProperty().bind(tv.comparatorProperty());
-        tv.setItems(sorted);
-
-        // Row selection -> form fill
-        tv.getSelectionModel().selectedItemProperty().addListener((o, ov, nv) -> {
-            Client sel = (Client) nv;
+        // table selection -> show details
+        clientTable.setOnMouseClicked(e -> {
+            Client selected = clientTable.getSelectionModel().getSelectedItem();
+            if (selected != null) showDetails(selected);
+        });
+        clientTable.getSelectionModel().selectedItemProperty().addListener((obs, oldSel, sel) -> {
             if (sel != null) {
-                set(idField, sel.id);
-                set(nameField, sel.name);
-                set(emailField, sel.email);
-                set(statusField, sel.status);
+                if (clientTotalclientLabel != null) clientTotalclientLabel.setText(String.valueOf(masterList.size()));
+                if (clientActiveProjectLabel != null) clientActiveProjectLabel.setText(String.valueOf(sel.getActiveProjects()));
+                if (clientPendingLabel != null) clientPendingLabel.setText(String.valueOf(sel.getPending()));
             }
         });
     }
 
-    private void setupClientFilterBox() {
-        if (clientFilterBox == null) return;
-        ComboBox<String> cb = (ComboBox<String>) clientFilterBox;
-        cb.getItems().setAll("All", "Active", "Pending", "Blocked");
-        cb.getSelectionModel().select("All");
-        cb.valueProperty().addListener((o, ov, nv) -> applyClientFilter());
+    /* ===================== Reload & Filter ===================== */
+    private void reloadTable() {
+        masterList.setAll(clientService.findAll());
+        if (clientTotalclientLabel != null) clientTotalclientLabel.setText(String.valueOf(masterList.size()));
+        applyFilter();
     }
 
-    // ============================== EVENTS ==============================
+    private void applyFilter() {
+        final String query = safe(clientSearchField == null ? "" : clientSearchField.getText()).toLowerCase();
+        final String status = Optional.ofNullable(clientFilterBox == null ? "All" : clientFilterBox.getValue()).orElse("All");
 
-    // ---- Nav (optional placeholders) ----
-    @FXML void HomeEvent(ActionEvent event) { info("Navigate", "Home"); }
-    @FXML void clientEvent(ActionEvent event) { info("Navigate", "Client"); }
-    @FXML void employeeEvent(ActionEvent event) { info("Navigate", "Employee"); }
-    @FXML void projectEvent(ActionEvent event) { info("Navigate", "Project"); }
-    @FXML void reportEvent(ActionEvent event) { info("Reports", "Open reports (demo)."); }
-    @FXML void settingEvent(ActionEvent event) { info("Settings", "Open settings (demo)."); }
-    @FXML void logOutEvent(ActionEvent event) { info("Logout", "Implement scene change to login if needed."); }
+        if (filteredList == null) return;
+        filteredList.setPredicate(c -> {
+            if (!"All".equalsIgnoreCase(status) && !Objects.equals(c.getStatus(), status)) return false;
+            if (query.isBlank()) return true;
+            return containsIgnoreCase(c.getName(), query)
+                    || containsIgnoreCase(c.getEmail(), query)
+                    || containsIgnoreCase(c.getPhone(), query)
+                    || containsIgnoreCase(c.getCompany(), query)
+                    || containsIgnoreCase(c.getAddress(), query);
+        });
+    }
 
-    // ---- Client CRUD ----
+    private boolean containsIgnoreCase(String value, String q) {
+        return safe(value).toLowerCase().contains(q);
+    }
+
+    /* ===================== View pane logic ===================== */
+    private void showDetails(Client c) {
+        currentViewedClient = c;
+
+        viewNameLabel.setText("NAME : " + nz(c.getName()));
+        viewEmailLabel.setText("EMAIL : " + nz(c.getEmail()));
+        viewPhoneLabel.setText("PHONE : " + nz(c.getPhone()));
+        viewCompanyLabel.setText("COMPANY : " + nz(c.getCompany()));
+        viewAddressLabel.setText("ADDRESS : " + nz(c.getAddress()));
+        viewStatusLabel.setText("STATUS : " + nz(c.getStatus()));
+
+        // Recent activities
+        List<String> recent = clientService.getRecentActivities(c.getId(), 8);
+        viewRecentActivitiesLabel.setText(recent.isEmpty() ? "No recent activity" : String.join("\n", recent));
+
+        // Image
+        setImage(viewImageshow, c.getImagePath());
+
+        // pane visibility
+        hidePane(ClientAddPane);
+        showPane(viewDetailPane);
+    }
+
+    /* ===================== Edit pane logic ===================== */
+    private void showEditFormWith(Client c) {
+        // pre-fill
+        addIdField.setText(String.valueOf(c.getId()));
+        addNameField.setText(c.getName());
+        addEmailField.setText(c.getEmail());
+        addPhonField.setText(c.getPhone()); // FXML field kept as-is
+        addCompanyField.setText(c.getCompany());
+        addAddressField.setText(c.getAddress());
+        addStatusField.setText(c.getStatus());
+        pickedImagePath = c.getImagePath();
+        setImage(addImageView, pickedImagePath);
+
+        // pane visibility
+        hidePane(viewDetailPane);
+        showPane(ClientAddPane);
+    }
+
+    private void showBlankAddForm() {
+        addIdField.clear();
+        addNameField.clear();
+        addEmailField.clear();
+        addPhonField.clear();
+        addCompanyField.clear();
+        addAddressField.clear();
+        addStatusField.clear();
+        pickedImagePath = null;
+        setImage(addImageView, null);
+
+        hidePane(viewDetailPane);
+        showPane(ClientAddPane);
+    }
+
+    /* ===================== FXML Handlers (names kept as-is) ===================== */
+
     @FXML
-    void addEvent(ActionEvent event) {
-        Client c = readClientFromForm();
-        if (!validateClient(c)) return;
-        clients.add(c);
-        clearClientForm();
-        refreshClientStats();
+    void removeViewDetailsPane(MouseEvent event) {
+        viewDetailPane.setVisible(false);
     }
 
     @FXML
-    void editEvent(ActionEvent event) {
-        Client selected = getSelectedClient();
-        if (selected == null) { info("Client", "একটি Client সিলেক্ট করুন (টেবিল থেকে)।"); return; }
-        // Replace selected with form values
-        Client updated = readClientFromForm();
-        if (!validateClient(updated)) return;
+    void offAddPaneEvent(MouseEvent event) {
+        ClientAddPane.setVisible(false);
+    }
 
-        clients.remove(selected);
-        clients.add(updated);
-        clearClientForm();
-        refreshClientStats();
+    @FXML
+    void showAddPaneEvent(ActionEvent event) {
+        showBlankAddForm();
+    }
+
+    @FXML
+    void goToEditEvent(ActionEvent event) {
+        Client target = currentViewedClient != null
+                ? currentViewedClient
+                : clientTable.getSelectionModel().getSelectedItem();
+        if (target == null) { alertWarn("Select a client first"); return; }
+        showEditFormWith(target);
     }
 
     @FXML
     void deleteEvent(ActionEvent event) {
-        Client selected = getSelectedClient();
-        if (selected == null) { info("Client", "একটি Client সিলেক্ট করুন (টেবিল থেকে)।"); return; }
-        clients.remove(selected);
-        clearClientForm();
-        refreshClientStats();
-    }
+        Client target = currentViewedClient != null
+                ? currentViewedClient
+                : clientTable.getSelectionModel().getSelectedItem();
+        if (target == null) { alertWarn("Select a client first"); return; }
 
-    @FXML
-    void clientRefreshEvent(ActionEvent event) {
-        if (clientTable != null) ((TableView<Client>)clientTable).refresh();
-        refreshClientStats();
-    }
+        if (!confirm("Delete client \"" + target.getName() + "\"?")) return;
 
-    @FXML
-    void clientSearchEvent(KeyEvent event) {
-        applyClientFilter();
-    }
-
-    @FXML
-    void clientNotificationEvent(MouseEvent event) {
-        info("Notifications", "ডেমো: এখানে ক্লায়েন্ট নোটিফিকেশন দেখানো হবে।");
-    }
-
-    @FXML
-    void clientNotificationClearEvent(ActionEvent event) {
-        info("Notifications", "ডেমো: সব নোটিফিকেশন ক্লিয়ার করা হলো।");
-    }
-
-    @FXML
-    void crossClientnotification(MouseEvent event) {
-        // TODO: যদি কোনো overlay/popup দেখাও, এখানে hide করো
-    }
-
-    // ============================== FILTER & STATS ==============================
-
-    private void applyClientFilter() {
-        if (clientFiltered == null) return;
-        String q = t(clientSearchField).toLowerCase();
-        String statusFilter = "All";
-        if (clientFilterBox != null) {
-            statusFilter = Objects.toString(((ComboBox<String>) clientFilterBox).getValue(), "All");
+        boolean ok = clientService.delete(target.getId());
+        if (ok) {
+            alertInfo("Deleted");
+            reloadTable();
+            currentViewedClient = null;
+            hidePane(viewDetailPane);
+        } else {
+            alertError("Delete failed");
         }
-        final String sf = statusFilter;
-
-        clientFiltered.setPredicate(c ->
-                (q.isBlank() ||
-                        c.id.toLowerCase().contains(q) ||
-                        c.name.toLowerCase().contains(q) ||
-                        c.email.toLowerCase().contains(q) ||
-                        c.status.toLowerCase().contains(q))
-                        &&
-                        ("All".equalsIgnoreCase(sf) || c.status.equalsIgnoreCase(sf))
-        );
-        refreshClientStats();
     }
 
-    private void refreshClientStats() {
-        int total = clients.size();
-        long active = clients.stream().filter(c -> c.status.equalsIgnoreCase("Active")).count();
-        long pending = clients.stream().filter(c -> c.status.equalsIgnoreCase("Pending")).count();
+    @FXML
+    void addEvent(ActionEvent event) {
+        // validate
+        String name = safe(addNameField.getText());
+        String email = safe(addEmailField.getText());
+        if (name.isBlank()) { alertWarn("Name is required"); addNameField.requestFocus(); return; }
+        if (!email.matches("^[\\w._%+-]+@[\\w.-]+\\.[A-Za-z]{2,}$")) { alertWarn("Valid email required"); addEmailField.requestFocus(); return; }
 
-        set(clientTotalclientLabel, "Total: " + total);
-        set(clientActiveProjectLabel, "Active: " + active);
-        set(clientPendingLabel, "Pending: " + pending);
+        // form -> model
+        Client c = new Client();
+        if (!safe(addIdField.getText()).isBlank()) {
+            try { c.setId(Integer.parseInt(addIdField.getText().trim())); } catch (Exception ignore) {}
+        }
+        c.setName(name);
+        c.setEmail(email.toLowerCase());
+        c.setPhone(safe(addPhonField.getText()));   // FXML field kept
+        c.setCompany(safe(addCompanyField.getText()));
+        c.setAddress(safe(addAddressField.getText()));
+        c.setStatus(safe(addStatusField.getText()).isBlank() ? "Client" : addStatusField.getText().trim());
+        c.setImagePath(pickedImagePath);
+
+        boolean ok = (c.getId() > 0) ? clientService.update(c) : clientService.insert(c);
+
+        if (ok) {
+            alertInfo("Saved");
+            reloadTable();
+            hidePane(ClientAddPane);
+        } else {
+            alertError("Save failed");
+        }
     }
 
-    // ============================== HELPERS ==============================
-
-    private Client getSelectedClient() {
-        TableView<Client> tv = (TableView<Client>) clientTable;
-        return tv == null ? null : tv.getSelectionModel().getSelectedItem();
+    @FXML
+    void addUploadEvent(ActionEvent event) {
+        FileChooser fc = new FileChooser();
+        fc.setTitle("Choose Client Image");
+        fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg", "*.jpeg", "*.gif"));
+        File f = fc.showOpenDialog(addImageView.getScene().getWindow());
+        if (f != null) {
+            pickedImagePath = f.getAbsolutePath();
+            setImage(addImageView, pickedImagePath);
+        }
     }
 
-    private Client readClientFromForm() {
-        return new Client(t(idField), t(nameField), t(emailField), t(statusField));
+    @FXML
+    void clientRefreshEvent(ActionEvent event) { reloadTable(); }
+
+    @FXML
+    void clientSearchEvent(KeyEvent event) { applyFilter(); }
+
+    // Navigation stubs (kept as-is to match FXML if wired)
+    @FXML void HomeEvent(ActionEvent event) {
+        HelloApplication.changeScene("admindashboard");
+    }
+    @FXML void clientEvent(ActionEvent event) {HelloApplication.changeScene("clientManagement");}
+    @FXML void employeeEvent(ActionEvent event) {HelloApplication.changeScene("employeemanagement");}
+    @FXML void logOutEvent(ActionEvent event) {HelloApplication.changeScene("login");}
+    @FXML void projectEvent(ActionEvent event) {HelloApplication.changeScene("projectManagement");}
+    @FXML void reportEvent(ActionEvent event) {HelloApplication.changeScene("reportManagement");}
+    @FXML void settingEvent(ActionEvent event) {}
+
+    /* ===================== Utils (refactored names) ===================== */
+    private void hidePane(AnchorPane pane) {
+        if (pane != null) { pane.setVisible(false); pane.setManaged(false); }
+    }
+    private void showPane(AnchorPane pane) {
+        if (pane != null) { pane.setVisible(true); pane.setManaged(true); }
     }
 
-    private boolean validateClient(Client c) {
-        if (c.id.isEmpty())  { info("Validation", "Client ID দরকার।"); return false; }
-        if (c.name.isEmpty()){ info("Validation", "Client Name দরকার।"); return false; }
-        // চাইলে ইমেইল regex / status whitelist যোগ করতে পারো
-        return true;
+    private void setImage(ImageView imageView, String path) {
+        if (imageView == null) return;
+        try {
+            if (path == null || path.isBlank()) { imageView.setImage(null); return; }
+            Image img = path.startsWith("file:")
+                    ? new Image(path, true)
+                    : new Image(new File(path).toURI().toString(), true);
+            imageView.setImage(img);
+        } catch (Exception ex) {
+            imageView.setImage(null);
+        }
     }
 
-    private void clearClientForm() {
-        set(idField, ""); set(nameField, ""); set(emailField, ""); set(statusField, "");
-        if (clientTable != null) ((TableView<Client>)clientTable).getSelectionModel().clearSelection();
+    private void alertInfo(String message){ new Alert(Alert.AlertType.INFORMATION, message).showAndWait(); }
+    private void alertWarn(String message){ new Alert(Alert.AlertType.WARNING, message).showAndWait(); }
+    private void alertError(String message){ new Alert(Alert.AlertType.ERROR, message).showAndWait(); }
+    private boolean confirm(String message){
+        return new Alert(Alert.AlertType.CONFIRMATION, message, ButtonType.OK, ButtonType.CANCEL)
+                .showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK;
     }
 
-    private String t(TextField tf) { return tf == null || tf.getText() == null ? "" : tf.getText().trim(); }
-    private void set(TextField tf, String v) { if (tf != null) tf.setText(v == null ? "" : v); }
-    private void set(Label l, String v) { if (l != null) l.setText(v == null ? "" : v); }
-
-    private void info(String title, String msg) {
-        Alert a = new Alert(Alert.AlertType.INFORMATION, msg);
-        a.setTitle(title);
-        a.setHeaderText(null);
-        a.showAndWait();
-    }
+    private static String safe(String s){ return s == null ? "" : s.trim(); }
+    private static String nz(String s){ return s == null ? "" : s; }
 }

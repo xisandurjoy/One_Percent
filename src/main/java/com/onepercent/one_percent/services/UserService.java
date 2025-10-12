@@ -112,9 +112,8 @@ public class UserService extends BaseService {
     /** 6-digit OTP তৈরি করে DB-তে সেভ + 10 মিনিট expiry; Gmail-এ পাঠায় */
     public Optional<String> createResetCode(String email) {
         String code = genCode(6);
-        Timestamp expiresAt = Timestamp.from(Instant.now().plus(Duration.ofMinutes(10)));
+        Timestamp expiresAt = Timestamp.from(java.time.Instant.now().plus(java.time.Duration.ofMinutes(10)));
 
-        // 1) DB update
         String sql = "UPDATE users SET reset_code=?, reset_expires=? WHERE email=?";
         try (Connection con = getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -127,20 +126,22 @@ public class UserService extends BaseService {
             return Optional.empty();
         }
 
-        // 2) Send via Gmail SMTP
-        String from = System.getenv("jfrtmsne@gmail.com");            // your Gmail
-        String app  = System.getenv("qmgm zzfm ktuo dozz");    // Gmail App Password (16 chars)
-
-        if (from == null || from.isBlank() || app == null || app.isBlank()) {
-            // Env var না থাকলে UI-তে fallback দেখাতে চাইলে Optional.of(code) ফেরত দাও
-            // return Optional.of(code);   // <-- demo fallback
-            return Optional.empty();        // <-- strict (mail must be configured)
-        }
+        String from = System.getProperty("MAIL_FROM", System.getenv("MAIL_FROM"));
+        String app  = System.getProperty("MAIL_APP_PASSWORD", System.getenv("MAIL_APP_PASSWORD"));
 
         MailService mailer = new MailService(from, app);
         boolean sent = mailer.sendOtp(email, code);
 
-        return sent ? Optional.of(code) : Optional.empty();
+        // >>> এই লাইনের comment আনকমেন্ট করলে ডেমোতে UI তে কোড দেখিয়ে এগোতে পারবে:
+        // if (!sent) return Optional.of(code); // DEMO fallback (প্রোডাকশনে off রাখো)
+
+        if (!sent) {
+            // Controller থেকে mailer.getLastError() পড়ার উপায় না থাকলে,
+            // অস্থায়ীভাবে কনসোলে exact কারণ দেখাও:
+            System.err.println("MAIL SEND ERROR: " + mailer.getLastError());
+            return Optional.empty();
+        }
+        return Optional.of(code);
     }
 
     /** OTP + expiry যাচাই */

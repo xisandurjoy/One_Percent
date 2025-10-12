@@ -1,4 +1,3 @@
-// src/main/java/com/onepercent/one_percent/Controllers/ForgotController.java
 package com.onepercent.one_percent.Controllers;
 
 import com.onepercent.one_percent.HelloApplication;
@@ -6,7 +5,6 @@ import com.onepercent.one_percent.services.UserService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.input.KeyCode;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 
@@ -20,37 +18,33 @@ public class ForgotController {
     @FXML private Label emailError;
     @FXML private TextField emailField;
 
-    @FXML private PasswordField newPasswordFile;   // fx:id তোমার মতোই রেখেছি
+    @FXML private PasswordField newPasswordFile;   // step-2
     @FXML private Label newpassError;
 
     @FXML private Label otpError;
-    @FXML private PasswordField otpField;
+    @FXML private PasswordField otpField;          // **step-1 pane-এই থাকতে হবে**
 
-    @FXML private AnchorPane passwordSetPane;      // Step-2: OTP + New password
-    @FXML private AnchorPane resetPasswordPane;    // Step-1: Email
+    @FXML private AnchorPane passwordSetPane;      // step-2: set new password
+    @FXML private AnchorPane resetPasswordPane;    // step-1: email + otp
 
     private final UserService userService = new UserService();
     private String currentEmail = null;
 
+    // double-send ঠেকাতে ছোট guard
+    private boolean otpSending = false;
+
     @FXML
     private void initialize() {
-        // প্রথমে Step-1 visible, Step-2 hidden
         showStep(resetPasswordPane);
-
         clearErrors();
 
-        // Enter চাপলে OTP পাঠানো—(FXML-এ onAction bind না থাকলেও কাজ করবে)
+        // Enter on email => only SEND OTP (no pane change)
         if (emailField != null) {
-            emailField.setOnAction(e -> sendOtpFlow()); // Enter key
-            // বিকল্পভাবে KeyPressed:
-            emailField.setOnKeyPressed(ke -> {
-                if (ke.getCode() == KeyCode.ENTER) sendOtpFlow();
-            });
+            emailField.setOnAction(e -> sendOtpFlow(false)); // false = don't show alerts
         }
     }
 
-    /* ================= Navigation ================= */
-
+    /* ===== Navigation ===== */
     @FXML
     void backToLoginEvent(MouseEvent event) {
         HelloApplication.changeScene("login");
@@ -62,90 +56,92 @@ public class ForgotController {
         showStep(resetPasswordPane);
     }
 
-    /* ================= Step-1: Send OTP ================= */
-
-    // First-pane “Next/Send OTP” বাটন
-    @FXML
-    void newPasswordEvent(ActionEvent event) {
-        sendOtpFlow();
-    }
-
-    // যদি FXML-এ আলাদা “Send OTP” বাটনের onAction এই মেথডে bind করা থাকে
+    /* ===== Step-1: SEND OTP (Enter on email / "Send code" button) ===== */
     @FXML
     void sendOTPEvent(ActionEvent event) {
-        sendOtpFlow();
+        sendOtpFlow(true); // true = optional info alert
     }
 
-    private void sendOtpFlow() {
+    private void sendOtpFlow(boolean showInfoAlert) {
+        if (otpSending) return;        // debounce
+        otpSending = true;
+
+        try {
+            clearErrors();
+            String email = text(emailField);
+
+            if (!isValidEmail(email)) {
+                emailError.setText("Enter a valid email");
+                return;
+            }
+            if (userService.findByEmail(email).isEmpty()) {
+                emailError.setText("No account found with this email");
+                return;
+            }
+
+            Optional<String> ok = userService.createResetCode(email);
+            if (ok.isPresent()) {
+                currentEmail = email;
+                // কোনো কোড দেখানো হবে না, শুধু হিন্ট দিতে চাইলে:
+                if (showInfoAlert) {
+                    new Alert(Alert.AlertType.INFORMATION,
+                            "A verification code has been sent to your email. Please check your inbox.")
+                            .showAndWait();
+                }
+                // stay on same pane, focus OTP field
+                if (otpField != null) otpField.requestFocus();
+            } else {
+                new Alert(Alert.AlertType.ERROR,
+                        "Could not send verification code. Please check email configuration.")
+                        .showAndWait();
+            }
+        } finally {
+            otpSending = false;
+        }
+    }
+
+    /* ===== Step-1: NEXT button ⇒ verify OTP then go to Step-2 ===== */
+    @FXML
+    void newPasswordEvent(ActionEvent event) {
         clearErrors();
-        String email = text(emailField);
 
-        if (!isValidEmail(email)) {
-            emailError.setText("Enter a valid email");
-            return;
-        }
-        if (userService.findByEmail(email).isEmpty()) {
-            emailError.setText("No account found with this email");
-            return;
-        }
+        String email = (currentEmail != null) ? currentEmail : text(emailField);
+        String code  = text(otpField);
 
-        Optional<String> code = userService.createResetCode(email);
-        if (code.isPresent()) {
-            currentEmail = email;
-            // ডেমোতে ইউজারের সুবিধার জন্য কোড দেখিয়ে দিচ্ছি; প্রোডাকশনে এটা বাদ দাও।
-            new Alert(Alert.AlertType.INFORMATION,
-                    "A verification code has been sent to your email.\n\n(For demo): " + code.get()
-                            + "\nValid for 10 minutes.").showAndWait();
-            showStep(passwordSetPane);
+        boolean ok = true;
+        if (!isValidEmail(email)) { emailError.setText("Invalid email"); ok = false; }
+        if (code.length() < 4)     { otpError.setText("Enter the code"); ok = false; }
+        if (!ok) return;
+
+        boolean verified = userService.verifyResetCode(email, code);
+        if (verified) {
+            showStep(passwordSetPane);  // এখনই দ্বিতীয় প্যানে যাবে
         } else {
-            new Alert(Alert.AlertType.ERROR,
-                    "Failed to send verification code. Check your email config and try again.")
-                    .showAndWait();
+            otpError.setText("Invalid or expired code");
         }
     }
 
-    /* ================= Step-2: Resend / Save Password ================= */
-
+    /* ===== Step-1: Resend link ===== */
     @FXML
     void resendCodeEvent(MouseEvent event) {
-        clearErrors();
-        String email = (currentEmail != null) ? currentEmail : text(emailField);
-        if (!isValidEmail(email)) {
-            otpError.setText("Email invalid. Go back and enter email.");
-            return;
-        }
-        Optional<String> code = userService.createResetCode(email);
-        if (code.isPresent()) {
-            currentEmail = email;
-            new Alert(Alert.AlertType.INFORMATION,
-                    "A new verification code has been sent.\n\n(For demo): " + code.get())
-                    .showAndWait();
-        } else {
-            new Alert(Alert.AlertType.ERROR, "Could not resend the code. Try again.").showAndWait();
-        }
+        // resend = আবার কেবল sendOtpFlow; pane change নয়
+        sendOtpFlow(true);
     }
 
+    /* ===== Step-2: SAVE new password ===== */
     @FXML
     void savePasswordEvent(ActionEvent event) {
         clearErrors();
 
-        String email = currentEmail != null ? currentEmail : text(emailField);
-        String code  = text(otpField);
+        String email = (currentEmail != null) ? currentEmail : text(emailField);
         String p1    = newPasswordFile.getText();
         String p2    = confirmNewPasswordField.getText();
 
         boolean ok = true;
-        if (!isValidEmail(email)) { emailError.setText("Invalid email"); ok = false; }
-        if (code.length() < 4) { otpError.setText("Enter the code"); ok = false; }
-        if (p1 == null || p1.length() < 6) { newpassError.setText("Min 6 characters"); ok = false; }
-        if (p2 == null || !p2.equals(p1)) { confirmPassError.setText("Passwords do not match"); ok = false; }
+        if (!isValidEmail(email))             { emailError.setText("Invalid email"); ok = false; }
+        if (p1 == null || p1.length() < 6)    { newpassError.setText("Min 6 characters"); ok = false; }
+        if (p2 == null || !p2.equals(p1))     { confirmPassError.setText("Passwords do not match"); ok = false; }
         if (!ok) return;
-
-        boolean codeOk = userService.verifyResetCode(email, code);
-        if (!codeOk) {
-            otpError.setText("Invalid or expired code");
-            return;
-        }
 
         boolean updated = userService.updatePasswordByEmail(email, p1);
         if (updated) {
@@ -156,8 +152,7 @@ public class ForgotController {
         }
     }
 
-    /* ================= Helpers ================= */
-
+    /* ===== Helpers ===== */
     private void showStep(AnchorPane visible) {
         AnchorPane[] panes = {resetPasswordPane, passwordSetPane};
         for (AnchorPane p : panes) {
@@ -173,11 +168,9 @@ public class ForgotController {
         if (newpassError!=null) newpassError.setText("");
         if (confirmPassError!=null) confirmPassError.setText("");
     }
-
     private String text(TextInputControl c) {
         return c == null || c.getText() == null ? "" : c.getText().trim();
     }
-
     private boolean isValidEmail(String e) {
         return e != null && e.matches("^[\\w._%+-]+@[\\w.-]+\\.[A-Za-z]{2,}$");
     }

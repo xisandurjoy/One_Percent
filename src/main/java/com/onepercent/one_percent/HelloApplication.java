@@ -12,7 +12,7 @@ public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         this.stage = stage;
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("welcome.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("admindashboard.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
         stage.setTitle("one.percent.com");
         stage.setScene(scene);
@@ -28,8 +28,6 @@ public class HelloApplication extends Application {
         Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
         stage.setTitle("one.percent.com");
         stage.setScene(scene);
-        stage.setWidth(1280);
-        stage.setHeight(720);
         stage.show();} catch (Exception e) {
            e.printStackTrace();
        }
