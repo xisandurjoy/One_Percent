@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1280.0"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.onepercent.one_percent.Controllers.EmployeeTaskController">
+
+    <!-- ================= Left Navigation (as you provided) ================= -->
+    <children>
+        <AnchorPane fx:id="navigation" prefHeight="720.0" prefWidth="300.0" styleClass="sidebar" stylesheets="@zadmin.css">
+            <children>
+                <ImageView fitHeight="92.0" fitWidth="92.0" layoutX="104.0" layoutY="28.0" pickOnBounds="true" preserveRatio="true">
+                    <image><Image url="@images/user.png"/></image>
+                </ImageView>
+                <Label layoutX="118.0" layoutY="126.0" text="Welcome">
+                    <font><Font size="13.0"/></font>
+                </Label>
+                <Label fx:id="employeeNameLabel" layoutX="96.0" layoutY="145.0" text="Employee">
+                    <font><Font size="20.0"/></font>
+                </Label>
+                <Separator layoutX="50.0" layoutY="178.0" prefWidth="200.0"/>
+                <VBox layoutX="12.0" layoutY="196.0" prefWidth="276.0" spacing="10">
+                    <children>
+                        <Button onAction="#goDashboard" prefHeight="42.0" prefWidth="276.0" text="Dashboard"/>
+                        <Button onAction="#goMyTasks" prefHeight="42.0" prefWidth="276.0" text="My Tasks"/>
+                        <Button onAction="#goTimesheet" prefHeight="42.0" prefWidth="276.0" text="Timesheet"/>
+                        <Button onAction="#goLeaves" prefHeight="42.0" prefWidth="276.0" text="Leaves"/>
+                        <Button onAction="#goProjects" prefHeight="42.0" prefWidth="276.0" text="Projects"/>
+                        <Button onAction="#goNotices" prefHeight="42.0" prefWidth="276.0" text="Notices"/>
+                        <Button onAction="#goProfile" prefHeight="42.0" prefWidth="276.0" text="Profile"/>
+                        <Button onAction="#goSettings" prefHeight="42.0" prefWidth="276.0" text="Settings"/>
+                        <Separator/>
+                        <Button onAction="#logOutEvent" prefHeight="42.0" prefWidth="276.0" text="Log Out"/>
+                    </children>
+                </VBox>
+            </children>
+        </AnchorPane>
+
+        <!-- ================= Right Content: My Bookings ================= -->
+        <AnchorPane fx:id="taskPane" layoutX="300.0" prefHeight="720.0" prefWidth="980.0">
+            <children>
+
+                <!-- Container with padding -->
+                <VBox spacing="14.0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                      AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                    <!-- Header -->
+                    <HBox spacing="10">
+                        <Label text="My Bookings">
+                            <font><Font size="20.0"/></font>
+                        </Label>
+                        <Label fx:id="headerStatusLabel" text="" />
+                        <Pane HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnNewBooking" text="+ New" onAction="#newTaskEvent"/>
+                        <Button fx:id="btnRefresh" text="Refresh" onAction="#openAllNoticesEvent"/>
+                    </HBox>
+
+                    <!-- Filters (compact) -->
+                    <HBox spacing="8">
+                        <Label text="Type:"/>
+                        <ComboBox fx:id="cmbType" prefWidth="120.0"/>
+
+                        <Label text="Status:"/>
+                        <ComboBox fx:id="cmbStatus" prefWidth="120.0"/>
+
+                        <Label text="Resource:"/>
+                        <ComboBox fx:id="cmbResource" prefWidth="160.0"/>
+
+                        <Label text="From:"/>
+                        <DatePicker fx:id="dpFrom" prefWidth="140.0"/>
+
+                        <Label text="To:"/>
+                        <DatePicker fx:id="dpTo" prefWidth="140.0"/>
+
+                        <Pane HBox.hgrow="ALWAYS"/>
+                        <TextField fx:id="txtSearch" promptText="Search..." prefWidth="220.0"/>
+                        <Button text="Go" onAction="#quickSearchEvent"/>
+                    </HBox>
+
+                    <!-- Main content area: Table + slide-in details -->
+                    <StackPane>
+                        <!-- Table -->
+                        <VBox>
+                            <TableView fx:id="bookingsTable" prefHeight="520.0">
+                                <columns>
+                                    <TableColumn fx:id="colId" text="ID" prefWidth="70.0"/>
+                                    <TableColumn fx:id="colType" text="Type" prefWidth="120.0"/>
+                                    <TableColumn fx:id="colResource" text="Resource" prefWidth="200.0"/>
+                                    <TableColumn fx:id="colDate" text="Date" prefWidth="140.0"/>
+                                    <TableColumn fx:id="colTime" text="Time" prefWidth="120.0"/>
+                                    <TableColumn fx:id="colStatus" text="Status" prefWidth="120.0"/>
+                                </columns>
+                            </TableView>
+
+                            <!-- Footer / pagination -->
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label fx:id="lblRows" text="Rows: 0"/>
+                                <Pane HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="btnPrev" text="◀ Prev"/>
+                                <Label fx:id="lblPage" text="Page 1/1"/>
+                                <Button fx:id="btnNext" text="Next ▶"/>
+                            </HBox>
+                        </VBox>
+
+                        <!-- Slide-in Details Drawer (right) -->
+                        <AnchorPane fx:id="detailsPane" visible="false" pickOnBounds="false"
+                                    maxWidth="360.0" prefWidth="360.0" style="-fx-background-color: -fx-background;">
+                            <children>
+                                <VBox spacing="10.0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                                      AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+                                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                                    <HBox alignment="CENTER_LEFT" spacing="8">
+                                        <Label text="Booking Details">
+                                            <font><Font size="16.0"/></font>
+                                        </Label>
+                                        <Pane HBox.hgrow="ALWAYS"/>
+                                        <Button text="Close" onAction="#openKanbanEvent"/>
+                                    </HBox>
+                                    <Separator/>
+
+                                    <GridPane hgap="8" vgap="8">
+                                        <columnConstraints>
+                                            <ColumnConstraints prefWidth="110"/>
+                                            <ColumnConstraints percentWidth="100"/>
+                                        </columnConstraints>
+
+                                        <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                        <Label fx:id="viewId" text="-" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                        <Label text="Type:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                        <Label fx:id="viewType" text="-" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                        <Label text="Resource:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                        <Label fx:id="viewResource" text="-" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                        <Label text="Date:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                        <Label fx:id="viewDate" text="-" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                        <Label text="Time:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                        <Label fx:id="viewTime" text="-" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                                        <Label text="Status:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                        <Label fx:id="viewStatus" text="-" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                                        <Label text="Purpose:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                                        <TextArea fx:id="viewPurpose" editable="false" prefRowCount="3"
+                                                  GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                                    </GridPane>
+
+                                    <HBox spacing="8">
+                                        <Button fx:id="btnEdit" text="Edit" onAction="#goProjects"/>
+                                        <Button fx:id="btnCancel" text="Cancel" onAction="#goLeaves"/>
+                                    </HBox>
+
+                                    <Separator/>
+
+                                    <Label text="Recent Activity"/>
+                                    <ListView fx:id="recentActivityList" prefHeight="140.0"/>
+                                </VBox>
+                            </children>
+                            <!-- anchor to right inside StackPane -->
+                            <StackPane.alignment>TOP_RIGHT</StackPane.alignment>
+                        </AnchorPane>
+                    </StackPane>
+
+                    <!-- Thin Activity strip like admin -->
+                    <HBox spacing="8">
+                        <Label text="•"/>
+                        <Label fx:id="strip1" text="No recent updates"/>
+                        <Pane HBox.hgrow="ALWAYS"/>
+                        <Hyperlink text="Open Activity" onAction="#openAllNoticesEvent"/>
+                    </HBox>
+
+                </VBox>
+            </children>
+        </AnchorPane>
+    </children>
+</AnchorPane>

@@ -26,7 +26,7 @@ public final class ConnectionSingleton {
 
     // Lazy-loaded singleton instance
     private static volatile ConnectionSingleton instance;
-    private volatile Connection connection;
+    private static volatile Connection connection;
 
     private ConnectionSingleton() { /* prevent external */ }
 
@@ -40,7 +40,7 @@ public final class ConnectionSingleton {
     }
 
     /** Get a live Connection. Reconnects if null/closed/invalid. */
-    public Connection getConnection() {
+    public static Connection getConnection() {
         try {
             if (connection == null || connection.isClosed() || !connection.isValid(2)) {
                 connection = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
@@ -58,4 +58,15 @@ public final class ConnectionSingleton {
             if (connection != null && !connection.isClosed()) connection.close();
         } catch (SQLException ignored) {}
     }
+    // package com.onepercent.one_percent.utility;
+
+    public static synchronized void reset() {
+        try {
+            if (connection != null && !connection.isClosed()) {
+                try { connection.close(); } catch (Exception ignored) {}
+            }
+        } catch (Exception ignored) {}
+        connection = null; // পরের বার getConnection() নতুন কনফিগে তৈরি হবে
+    }
+
 }

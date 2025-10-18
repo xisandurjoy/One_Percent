@@ -1,0 +1,30 @@
+.nav-btn {
+    -fx-background-color: #262c57;
+    -fx-border-color: #3a4273;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+
+/* Home (primary) looks a bit stronger by default */
+.nav-btn-primary {
+    -fx-background-color: #2f3560;
+    -fx-border-color: #475097;
+}
+
+/* Visible hover ✨ */
+.nav-btn:hover {
+    -fx-background-color: #3a4182;
+    -fx-border-color: #5a64c2;
+}
+
+/* Keyboard focus ring */
+.nav-btn:focused {
+    -fx-border-color: #8aa1ff;
+    -fx-border-width: 2;
+}
+
+/* Pressed feedback */
+.nav-btn:pressed {
+    -fx-background-color: #323a88;
+}

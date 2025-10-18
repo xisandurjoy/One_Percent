@@ -1,153 +1,235 @@
 package com.onepercent.one_percent.Controllers;
 
 import com.onepercent.one_percent.HelloApplication;
-import javafx.animation.Animation;
+import com.onepercent.one_percent.models.MonthAmount;
+import com.onepercent.one_percent.models.TopProjectRow;
+import com.onepercent.one_percent.services.DashboardService;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.chart.BarChart;
-import javafx.scene.chart.PieChart;
+import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.XYChart;
-import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.util.Duration;
 
-import java.time.LocalDateTime;
-import java.time.LocalTime;
+import java.time.Month;
+import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.TextStyle;
+import java.util.List;
+import java.util.Locale;
 
 public class AdminDashboardController {
 
-    @FXML private BarChart<?, ?> barChart;
-    @FXML private AnchorPane homePane;
-    @FXML private Label labelTime;
-    @FXML private PieChart piechart;
-    @FXML private Label totalgameLabel1;
-    @FXML private Label totalgameLabel11;
-    @FXML private Label totalgameLabel111;
+    @FXML
+    private AnchorPane homePane;
+    @FXML
+    private Label labelTime;
 
+    // IMPORTANT: FXML-এ BarChart<String, Number> টাইপ দিন
+    @FXML
+    private BarChart<String, Number> revenueCostChart;
+
+    @FXML
+    private TableColumn<TopProjectRow, Integer> topProjectIdColoum;
+    @FXML
+    private TableColumn<TopProjectRow, String> topProjectProjectColoum;
+    @FXML
+    private TableColumn<TopProjectRow, Double> topProjectValueColoum;
+    @FXML
+    private TableView<TopProjectRow> topProjectView;
+
+    @FXML
+    private Label totalClientLabel;
+    @FXML
+    private Label totalContractValueLabel;
+    @FXML
+    private Label totalEmpLabel;
+    @FXML
+    private Label totalProfitLabel;
+    @FXML
+    private Label totalProjectLabel;
     private Timeline clock;
 
-    // -------------------- INIT --------------------
+    private final DashboardService svc = new DashboardService();
+
     @FXML
-    private void initialize() {
-        setupClock();
-        setupPieChart();
-        setupBarChart();
-        updateQuickStats(8, 3, 12); // ডেমো মান: Active, Pending, Completed
-        // চাইলে homePane এ যে কোন স্টার্টআপ ভিজিবিলিটি/স্টাইলিং করো
-        if (homePane != null) {
-            homePane.setVisible(true);
-            homePane.setManaged(true);
-            homePane.toFront();
-        }
+    public void initialize() {
+        // 1) KPI labels
+        long totalProjects = svc.totalProjects();
+        long totalClients = svc.totalClients();
+        long totalEmployees = svc.totalEmployees();
+        double tcv = svc.totalContractValue();
+        double msc = svc.monthlySalaryCost();
+        double profit = tcv - msc;
+
+        totalProjectLabel.setText(String.valueOf(totalProjects));
+        totalClientLabel.setText(String.valueOf(totalClients));
+        totalEmpLabel.setText(String.valueOf(totalEmployees));
+        totalContractValueLabel.setText(fmtMoney(tcv));
+        totalProfitLabel.setText(fmtMoney(profit));
+
+        // 2) Chart: Revenue vs Cost (This Year)
+        setupRevenueCostChart();
+
+        // 3) Top projects table
+        setupTopProjectsTable();
+        startClock();
+
     }
 
-    // -------------------- CLOCK --------------------
-    private void setupClock() {
-        if (labelTime == null) return;
-        if (clock != null) clock.stop();
+    private void startClock() {
+        if (labelTime == null) return; // fx:id mismatch হলে NPE বাঁচাতে
 
-        // প্রথম লাইনে তারিখ+সময় দেখাতে চাইলে:
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("hh:mm:ss a");
-        labelTime.setText(LocalDateTime.now().format(fmt));
-
-        clock = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
-            // চাইলে শুধু সময় দেখাতে এই লাইন ইউজ করো:
-            // labelTime.setText(LocalTime.now().format(DateTimeFormatter.ofPattern("hh:mm:ss a")));
-            labelTime.setText(LocalDateTime.now().format(fmt));
-        }));
+        clock = new Timeline(
+                new KeyFrame(Duration.ZERO, e ->
+                        labelTime.setText(ZonedDateTime.now().format(fmt))),
+                new KeyFrame(Duration.seconds(1))
+        );
         clock.setCycleCount(Timeline.INDEFINITE);
         clock.play();
+
+        // যদি CSS সমস্যা হয়, জোর করে রঙ ঠিক করে দাও
+         labelTime.setStyle("-fx-text-fill: white;");
     }
 
-    // -------------------- PIE CHART --------------------
-    private void setupPieChart() {
-        if (piechart == null) return;
-        piechart.getData().setAll(
-                new PieChart.Data("Active Projects", 8),
-                new PieChart.Data("Pending Projects", 3),
-                new PieChart.Data("Completed Projects", 12)
-        );
-        piechart.setClockwise(true);
-        piechart.setLabelsVisible(true);
+    /* ---------- Chart ---------- */
+    private void setupRevenueCostChart() {
+        // মাসের লেবেল
+        String[] M = new String[12];
+        for (int i = 1; i <= 12; i++) {
+            M[i - 1] = Month.of(i).getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
+        }
+
+        // Chart data আনো
+        List<MonthAmount> rev = svc.monthlyRevenueThisYear();
+        List<MonthAmount> cost = svc.monthlyCostThisYear();
+
+        XYChart.Series<String, Number> revSeries = new XYChart.Series<>();
+        revSeries.setName("Revenue");
+
+        XYChart.Series<String, Number> costSeries = new XYChart.Series<>();
+        costSeries.setName("Cost");
+
+        for (int i = 1; i <= 12; i++) {
+            String label = M[i - 1];
+            double rv = rev.get(i - 1).getAmount();
+            double cs = cost.get(i - 1).getAmount();
+
+            revSeries.getData().add(new XYChart.Data<>(label, rv));
+            costSeries.getData().add(new XYChart.Data<>(label, cs));
+        }
+
+        // পুরনো data clear করে নতুন বসাও
+        revenueCostChart.getData().clear();
+        revenueCostChart.getData().addAll(revSeries, costSeries);
+        revenueCostChart.setLegendVisible(true);
+        revenueCostChart.setAnimated(false);
     }
 
-    // -------------------- BAR CHART --------------------
-    @SuppressWarnings("unchecked")
-    private void setupBarChart() {
-        if (barChart == null) return;
-        BarChart<String, Number> bc = (BarChart<String, Number>) barChart;
-        bc.getData().clear();
 
-        XYChart.Series<String, Number> series = new XYChart.Series<>();
-        series.setName("Projects/Month");
-        series.getData().add(new XYChart.Data<>("Jan", 5));
-        series.getData().add(new XYChart.Data<>("Feb", 7));
-        series.getData().add(new XYChart.Data<>("Mar", 4));
-        series.getData().add(new XYChart.Data<>("Apr", 6));
+    /* ---------- Table ---------- */
+    private void setupTopProjectsTable() {
+        // Table columns property binding
+        topProjectIdColoum.setCellValueFactory(new PropertyValueFactory<>("id"));
+        topProjectProjectColoum.setCellValueFactory(new PropertyValueFactory<>("name"));
+        topProjectValueColoum.setCellValueFactory(new PropertyValueFactory<>("value"));
 
-        bc.getData().add(series);
-        bc.setLegendVisible(true);
-        // ক্যাটেগরি অ্যাক্সিস ডেটা থেকে অটো-ক্রিয়েট হবে
+        // ডাটা বসাও
+        topProjectView.setItems(FXCollections.observableArrayList(
+                svc.topProjectsByBudget(10)
+        ));
+
+        // value কলামকে টাকা ফরম্যাটে দেখাতে চাইলে cellFactory ব্যবহার করতে পারো (ঐচ্ছিক)
+        // topProjectValueColoum.setCellFactory(col -> new TableCell<>() {
+        //     @Override protected void updateItem(Double v, boolean empty) {
+        //         super.updateItem(v, empty);
+        //         setText(empty ? "" : fmtMoney(v));
+        //     }
+        // });
     }
 
-    // -------------------- QUICK STATS LABELS --------------------
-    private void updateQuickStats(int active, int pending, int completed) {
-        // totalgameLabel* — এগুলো তোমার UI-তে টপ কার্ড/স্ট্যাট দেখানোর জন্য
-        if (totalgameLabel1 != null)   totalgameLabel1.setText("Active: " + active);
-        if (totalgameLabel11 != null)  totalgameLabel11.setText("Pending: " + pending);
-        if (totalgameLabel111 != null) totalgameLabel111.setText("Completed: " + completed);
+    private String fmtMoney(double v) {
+        return String.format("%,.2f", v);
     }
 
-    // -------------------- EVENTS (স্টাব/ডেমো) --------------------
+    /* ---------- Navigation handlers (placeholder) ---------- */
+
     @FXML
-    void HomeEvent(ActionEvent event) {
-        // তোমার যদি future-এ অন্য pane থাকে, এখানে pane switch করবে
-        info("Navigate", "Home clicked.");
-        if (homePane != null) { homePane.setVisible(true); homePane.toFront(); }
+    void HomeEvent(ActionEvent e) {
+        HelloApplication.changeScene("admindashboard");
     }
 
     @FXML
-    void clientEvent(ActionEvent event) {
+    void clientEvent(ActionEvent e) {
         HelloApplication.changeScene("clientManagement");
-        info("Navigate", "Client clicked. (Add your pane switch here)");
     }
 
     @FXML
-    void employeeEvent(ActionEvent event) {
-        info("Navigate", "Employee clicked. (Add your pane switch here)");
+    void employeeEvent(ActionEvent e) {
+        HelloApplication.changeScene("employeemanagement");
     }
 
     @FXML
-    void projectEvent(ActionEvent event) {
-        info("Navigate", "Project clicked. (Add your pane switch here)");
+    void projectEvent(ActionEvent e) {
+        HelloApplication.changeScene("projectManagement");
     }
 
     @FXML
-    void reportEvent(ActionEvent event) {
-        info("Reports", "Open reports (placeholder).");
+    void reportEvent(ActionEvent e) {
+        HelloApplication.changeScene("reportManagement");
     }
 
     @FXML
-    void settingEvent(ActionEvent event) {
-        info("Settings", "Open settings (placeholder).");
+    void settingEvent(ActionEvent e) {
+        HelloApplication.changeScene("adminSetting");
     }
 
     @FXML
-    void logOutEvent(ActionEvent event) {
-        // TODO: চাইলে লগআউট কনফার্মেশন দেখিয়ে scene বদলাও:
-        // HelloApplication.changeScene("login");
-        info("Logout", "Implement logout: HelloApplication.changeScene(\"login\").");
+    void logOutEvent(ActionEvent e) {
+        HelloApplication.changeScene("login");
     }
 
-    // -------------------- UTIL --------------------
-    private void info(String title, String msg) {
-        Alert a = new Alert(Alert.AlertType.INFORMATION, msg);
-        a.setTitle(title);
-        a.setHeaderText(null);
-        a.showAndWait();
+    public void onHoverEnter(MouseEvent event) {
+        Button btn = (Button) event.getSource();
+        btn.setStyle("-fx-background-color: #e6f0ff; "
+                + "-fx-background-radius: 12; "
+                + "-fx-border-radius: 12; "
+                + "-fx-border-color: #bbbbbb; "
+                + "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 1); "
+                + "-fx-font-size: 14px; "
+                + "-fx-font-weight: 500; "
+                + "-fx-text-fill: #1a1a1a; "
+                + "-fx-alignment: CENTER_LEFT; "
+                + "-fx-padding: 0 0 0 18;");
+    }
+
+    public void onHoverExit(MouseEvent event) {
+        Button btn = (Button) event.getSource();
+        btn.setStyle("-fx-background-color: #ffffff; "
+                + "-fx-background-radius: 12; "
+                + "-fx-border-radius: 12; "
+                + "-fx-border-color: #dddddd; "
+                + "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 1); "
+                + "-fx-font-size: 14px; "
+                + "-fx-font-weight: 500; "
+                + "-fx-text-fill: #2e2e2e; "
+                + "-fx-alignment: CENTER_LEFT; "
+                + "-fx-padding: 0 0 0 18;");
+    }
+
+    public void handleAddNew(ActionEvent actionEvent) {
+        
     }
 }
+

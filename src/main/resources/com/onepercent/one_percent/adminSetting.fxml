@@ -1,14 +1,360 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.onepercent.one_percent.Controllers.AdminSettingController"
-            prefHeight="400.0" prefWidth="600.0">
+<!-- Admin Settings (1280x720), same fx:ids & controller, no external CSS (all inline styles) -->
+<AnchorPane fx:controller="com.onepercent.one_percent.Controllers.AdminSettingController"
+            prefWidth="1280.0" prefHeight="720.0"
+            xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            style="-fx-background-color: linear-gradient(to bottom, #0d1130, #0a0e23);">
 
+   <children>
+
+      <!-- LEFT SIDEBAR (inline styled) -->
+      <AnchorPane prefHeight="720.0" prefWidth="324.0"
+                  style="-fx-background-color: linear-gradient(to bottom, #131937, #101430);
+                         -fx-border-color: rgba(255,255,255,0.08); -fx-border-width: 0 1 0 0;">
+         <children>
+            <ImageView fitHeight="116.0" fitWidth="114.0" layoutX="105.0" layoutY="33.0" pickOnBounds="true" preserveRatio="true">
+               <image><Image url="@images/user.png"/></image>
+            </ImageView>
+
+            <Label layoutX="116.0" layoutY="159.0" prefHeight="14.0" prefWidth="92.0" text="Welcome" textFill="#dfe3f0">
+               <font><Font size="14.0"/></font>
+            </Label>
+            <Label layoutX="124.0" layoutY="174.0" text="Admin" textFill="white">
+               <font><Font size="24.0"/></font>
+            </Label>
+
+            <Separator layoutX="62.0" layoutY="215.0" prefWidth="200.0" style="-fx-opacity:0.35;"/>
+
+            <VBox layoutX="11.0" layoutY="227.0" prefHeight="465.0" prefWidth="311.0" spacing="12.0">
+               <!-- Helper: each button row with left icon -->
+               <AnchorPane prefHeight="58.0" prefWidth="300.0">
+                  <children>
+                     <Button layoutX="12.0" layoutY="9.0" onAction="#HomeEvent"
+                             prefHeight="44.0" prefWidth="276.0" text="HOME"
+                             style="-fx-background-color:#2f3560; -fx-border-color:#475097; -fx-border-width:1;
+                                    -fx-background-radius:10; -fx-border-radius:10; -fx-text-fill:white;
+                                    -fx-font-size:15px; -fx-font-weight:bold; -fx-alignment:CENTER_LEFT;
+                                    -fx-padding:0 16 0 56; -fx-cursor:hand;"/>
+                     <ImageView fitHeight="26.0" fitWidth="26.0" layoutX="26.0" layoutY="18.0" preserveRatio="true">
+                        <image><Image url="@images/home.png"/></image>
+                     </ImageView>
+                  </children>
+               </AnchorPane>
+
+               <AnchorPane prefHeight="58.0" prefWidth="300.0">
+                  <children>
+                     <Button layoutX="12.0" layoutY="9.0" onAction="#clientEvent"
+                             prefHeight="44.0" prefWidth="276.0" text="CLIENT"
+                             style="-fx-background-color:#262c57; -fx-border-color:#3a4273; -fx-border-width:1;
+                                    -fx-background-radius:10; -fx-border-radius:10; -fx-text-fill:#f1f3ff;
+                                    -fx-font-size:15px; -fx-font-weight:bold; -fx-alignment:CENTER_LEFT;
+                                    -fx-padding:0 16 0 56; -fx-cursor:hand;"/>
+                     <ImageView fitHeight="26.0" fitWidth="26.0" layoutX="26.0" layoutY="18.0" preserveRatio="true">
+                        <image><Image url="@images/clientblue.png"/></image>
+                     </ImageView>
+                  </children>
+               </AnchorPane>
+
+               <AnchorPane prefHeight="58.0" prefWidth="300.0">
+                  <children>
+                     <Button layoutX="12.0" layoutY="9.0" onAction="#employeeEvent"
+                             prefHeight="44.0" prefWidth="276.0" text="EMPLOYEE"
+                             style="-fx-background-color:#262c57; -fx-border-color:#3a4273; -fx-border-width:1;
+                                    -fx-background-radius:10; -fx-border-radius:10; -fx-text-fill:#f1f3ff;
+                                    -fx-font-size:15px; -fx-font-weight:bold; -fx-alignment:CENTER_LEFT;
+                                    -fx-padding:0 16 0 56; -fx-cursor:hand;"/>
+                     <ImageView fitHeight="26.0" fitWidth="26.0" layoutX="26.0" layoutY="18.0" preserveRatio="true">
+                        <image><Image url="@images/clientblue1.png"/></image>
+                     </ImageView>
+                  </children>
+               </AnchorPane>
+
+               <AnchorPane prefHeight="58.0" prefWidth="300.0">
+                  <children>
+                     <Button layoutX="12.0" layoutY="9.0" onAction="#projectEvent"
+                             prefHeight="44.0" prefWidth="276.0" text="PROJECT"
+                             style="-fx-background-color:#262c57; -fx-border-color:#3a4273; -fx-border-width:1;
+                                    -fx-background-radius:10; -fx-border-radius:10; -fx-text-fill:#f1f3ff;
+                                    -fx-font-size:15px; -fx-font-weight:bold; -fx-alignment:CENTER_LEFT;
+                                    -fx-padding:0 16 0 56; -fx-cursor:hand;"/>
+                     <ImageView fitHeight="26.0" fitWidth="26.0" layoutX="26.0" layoutY="18.0" preserveRatio="true">
+                        <image><Image url="@images/projectblue.png"/></image>
+                     </ImageView>
+                  </children>
+               </AnchorPane>
+
+               <AnchorPane prefHeight="58.0" prefWidth="300.0">
+                  <children>
+                     <Button layoutX="12.0" layoutY="9.0" onAction="#reportEvent"
+                             prefHeight="44.0" prefWidth="276.0" text="REPORT"
+                             style="-fx-background-color:#262c57; -fx-border-color:#3a4273; -fx-border-width:1;
+                                    -fx-background-radius:10; -fx-border-radius:10; -fx-text-fill:#f1f3ff;
+                                    -fx-font-size:15px; -fx-font-weight:bold; -fx-alignment:CENTER_LEFT;
+                                    -fx-padding:0 16 0 56; -fx-cursor:hand;"/>
+                     <ImageView fitHeight="26.0" fitWidth="26.0" layoutX="26.0" layoutY="18.0" preserveRatio="true">
+                        <image><Image url="@images/report-color.png"/></image>
+                     </ImageView>
+                  </children>
+               </AnchorPane>
+
+               <AnchorPane prefHeight="58.0" prefWidth="300.0">
+                  <children>
+                     <Button layoutX="12.0" layoutY="9.0" onAction="#settingEvent"
+                             prefHeight="44.0" prefWidth="276.0" text="SETTING"
+                             style="-fx-background-color:#262c57; -fx-border-color:#3a4273; -fx-border-width:1;
+                                    -fx-background-radius:10; -fx-border-radius:10; -fx-text-fill:#f1f3ff;
+                                    -fx-font-size:15px; -fx-font-weight:bold; -fx-alignment:CENTER_LEFT;
+                                    -fx-padding:0 16 0 56; -fx-cursor:hand;"/>
+                     <ImageView fitHeight="26.0" fitWidth="26.0" layoutX="26.0" layoutY="18.0" preserveRatio="true">
+                        <image><Image url="@images/SETTING.png"/></image>
+                     </ImageView>
+                  </children>
+               </AnchorPane>
+
+               <AnchorPane prefHeight="58.0" prefWidth="300.0">
+                  <children>
+                     <Button layoutX="12.0" layoutY="9.0" onAction="#logOutEvent"
+                             prefHeight="44.0" prefWidth="276.0" text="LOG OUT"
+                             style="-fx-background-color:#262c57; -fx-border-color:#3a4273; -fx-border-width:1;
+                                    -fx-background-radius:10; -fx-border-radius:10; -fx-text-fill:#f1f3ff;
+                                    -fx-font-size:15px; -fx-font-weight:bold; -fx-alignment:CENTER_LEFT;
+                                    -fx-padding:0 16 0 56; -fx-cursor:hand;"/>
+                     <ImageView fitHeight="26.0" fitWidth="26.0" layoutX="26.0" layoutY="18.0" preserveRatio="true">
+                        <image><Image url="@images/LG.png"/></image>
+                     </ImageView>
+                  </children>
+               </AnchorPane>
+
+            </VBox>
+         </children>
+      </AnchorPane>
+
+      <!-- RIGHT CONTENT -->
+      <AnchorPane layoutX="324.0" layoutY="0.0" prefHeight="720.0" prefWidth="956.0" style="-fx-background-color: transparent;">
+         <children>
+
+            <!-- Header -->
+            <HBox spacing="12.0" prefHeight="64.0" prefWidth="956.0" alignment="CENTER_LEFT"
+                  style="-fx-background-color:#192052; -fx-padding: 0 20 0 20;">
+               <children>
+                  <Label text="Settings" textFill="white">
+                     <font><Font name="Arial Bold" size="22.0"/></font>
+                  </Label>
+                  <Label fx:id="statusLabel" text="" textFill="#b3c2ff"/>
+                  <Pane HBox.hgrow="ALWAYS"/>
+                  <Button text="Save All" onAction="#saveAllEvent"
+                          style="-fx-background-color:#4b29df; -fx-text-fill:white; -fx-font-weight:bold;
+                                 -fx-background-radius:10; -fx-padding:6 14 6 14; -fx-cursor:hand;"/>
+               </children>
+            </HBox>
+
+            <Separator layoutX="0.0" layoutY="64.0" prefWidth="956.0" style="-fx-opacity:0.3;"/>
+
+            <!-- Body -->
+            <ScrollPane layoutY="66.0" prefHeight="654.0" prefWidth="956.0" fitToWidth="true" hbarPolicy="NEVER"
+                        style="-fx-background-color:transparent; -fx-background:transparent;">
+               <content>
+                  <VBox spacing="18.0">
+                     <padding><Insets top="20" right="24" bottom="24" left="24"/></padding>
+
+                     <!-- General -->
+                     <TitledPane text="General" expanded="true"
+                                 style="-fx-base:#1b2256; -fx-background-color:#1b2256; -fx-text-fill:white;">
+                        <content>
+                           <GridPane hgap="12" vgap="10"
+                                     style="-fx-background-color:#141a47; -fx-background-radius:10; -fx-padding:14;">
+                              <columnConstraints>
+                                 <ColumnConstraints prefWidth="180"/>
+                                 <ColumnConstraints percentWidth="100"/>
+                              </columnConstraints>
+
+                              <Label text="Organization Name:" textFill="#e8ebff" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                              <TextField fx:id="orgNameField" promptText="e.g., One Percent Ltd."
+                                         GridPane.rowIndex="0" GridPane.columnIndex="1"
+                                         style="-fx-background-color:#202761; -fx-text-fill:white; -fx-background-radius:8; -fx-border-color:#2b3483; -fx-border-radius:8;"/>
+
+                              <Label text="Default Currency:" textFill="#e8ebff" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                              <ComboBox fx:id="currencyBox" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                                        style="-fx-background-color:#202761; -fx-text-fill:white; -fx-background-radius:8; -fx-border-color:#2b3483; -fx-border-radius:8;"/>
+
+                              <Label text="Language:" textFill="#e8ebff" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                              <ComboBox fx:id="languageBox" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                                        style="-fx-background-color:#202761; -fx-text-fill:white; -fx-background-radius:8; -fx-border-color:#2b3483; -fx-border-radius:8;"/>
+
+                              <Button text="Save Preferences" onAction="#savePreferencesEvent" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                                      style="-fx-background-color:#00c853; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius:8; -fx-padding:6 12 6 12; -fx-cursor:hand;"/>
+                           </GridPane>
+                        </content>
+                     </TitledPane>
+
+                     <!-- Appearance -->
+                     <TitledPane text="Appearance" expanded="false"
+                                 style="-fx-base:#1b2256; -fx-background-color:#1b2256; -fx-text-fill:white;">
+                        <content>
+                           <GridPane hgap="12" vgap="10"
+                                     style="-fx-background-color:#141a47; -fx-background-radius:10; -fx-padding:14;">
+                              <columnConstraints>
+                                 <ColumnConstraints prefWidth="180"/>
+                                 <ColumnConstraints percentWidth="100"/>
+                              </columnConstraints>
+
+                              <Label text="Theme:" textFill="#e8ebff" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                              <ComboBox fx:id="themeBox" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                                        style="-fx-background-color:#202761; -fx-text-fill:white; -fx-background-radius:8; -fx-border-color:#2b3483; -fx-border-radius:8;"/>
+
+                              <Label text="Font Size:" textFill="#e8ebff" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                              <Slider fx:id="fontSizeSlider" min="12" max="22" value="14" showTickLabels="true" showTickMarks="true"
+                                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                              <CheckBox fx:id="compactModeCheck" text="Compact mode" textFill="#e8ebff"
+                                        GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                              <Button text="Apply Theme" onAction="#applyThemeEvent" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                                      style="-fx-background-color:#4b29df; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius:8; -fx-padding:6 12 6 12; -fx-cursor:hand;"/>
+                           </GridPane>
+                        </content>
+                     </TitledPane>
+
+                     <!-- Database -->
+                     <TitledPane text="Database" expanded="false"
+                                 style="-fx-base:#1b2256; -fx-background-color:#1b2256; -fx-text-fill:white;">
+                        <content>
+                           <GridPane hgap="12" vgap="10"
+                                     style="-fx-background-color:#141a47; -fx-background-radius:10; -fx-padding:14;">
+                              <columnConstraints>
+                                 <ColumnConstraints prefWidth="180"/>
+                                 <ColumnConstraints percentWidth="100"/>
+                              </columnConstraints>
+
+                              <Label text="Host:" textFill="#e8ebff" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                              <TextField fx:id="dbHostField" promptText="localhost" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                                         style="-fx-background-color:#202761; -fx-text-fill:white; -fx-background-radius:8; -fx-border-color:#2b3483; -fx-border-radius:8;"/>
+
+                              <Label text="Database:" textFill="#e8ebff" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                              <TextField fx:id="dbNameField" promptText="one_percent" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                                         style="-fx-background-color:#202761; -fx-text-fill:white; -fx-background-radius:8; -fx-border-color:#2b3483; -fx-border-radius:8;"/>
+
+                              <Label text="User:" textFill="#e8ebff" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                              <TextField fx:id="dbUserField" promptText="root" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                                         style="-fx-background-color:#202761; -fx-text-fill:white; -fx-background-radius:8; -fx-border-color:#2b3483; -fx-border-radius:8;"/>
+
+                              <Label text="Password:" textFill="#e8ebff" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                              <PasswordField fx:id="dbPassField" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                                             style="-fx-background-color:#202761; -fx-text-fill:white; -fx-background-radius:8; -fx-border-color:#2b3483; -fx-border-radius:8;"/>
+
+                              <HBox spacing="8" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                                 <Button text="Test Connection" onAction="#testConnectionEvent"
+                                         style="-fx-background-color:#00c853; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius:8; -fx-padding:6 12 6 12; -fx-cursor:hand;"/>
+                                 <Button text="Save DB Config" onAction="#saveDbConfigEvent"
+                                         style="-fx-background-color:#4b29df; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius:8; -fx-padding:6 12 6 12; -fx-cursor:hand;"/>
+                              </HBox>
+                           </GridPane>
+                        </content>
+                     </TitledPane>
+
+                     <!-- Email -->
+                     <TitledPane text="Email (SMTP)" expanded="false"
+                                 style="-fx-base:#1b2256; -fx-background-color:#1b2256; -fx-text-fill:white;">
+                        <content>
+                           <GridPane hgap="12" vgap="10"
+                                     style="-fx-background-color:#141a47; -fx-background-radius:10; -fx-padding:14;">
+                              <columnConstraints>
+                                 <ColumnConstraints prefWidth="180"/>
+                                 <ColumnConstraints percentWidth="100"/>
+                              </columnConstraints>
+
+                              <Label text="SMTP Host:" textFill="#e8ebff" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                              <TextField fx:id="smtpHostField" promptText="smtp.example.com" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                                         style="-fx-background-color:#202761; -fx-text-fill:white; -fx-background-radius:8; -fx-border-color:#2b3483; -fx-border-radius:8;"/>
+
+                              <Label text="Port:" textFill="#e8ebff" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                              <TextField fx:id="smtpPortField" promptText="587" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                                         style="-fx-background-color:#202761; -fx-text-fill:white; -fx-background-radius:8; -fx-border-color:#2b3483; -fx-border-radius:8;"/>
+
+                              <Label text="Username:" textFill="#e8ebff" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                              <TextField fx:id="smtpUserField" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                                         style="-fx-background-color:#202761; -fx-text-fill:white; -fx-background-radius:8; -fx-border-color:#2b3483; -fx-border-radius:8;"/>
+
+                              <Label text="Password:" textFill="#e8ebff" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                              <PasswordField fx:id="smtpPassField" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                                             style="-fx-background-color:#202761; -fx-text-fill:white; -fx-background-radius:8; -fx-border-color:#2b3483; -fx-border-radius:8;"/>
+
+                              <HBox spacing="8" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                                 <Button text="Test Email" onAction="#testMailConfigEvent"
+                                         style="-fx-background-color:#00c853; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius:8; -fx-padding:6 12 6 12; -fx-cursor:hand;"/>
+                                 <Button text="Save Email Config" onAction="#saveMailConfigEvent"
+                                         style="-fx-background-color:#4b29df; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius:8; -fx-padding:6 12 6 12; -fx-cursor:hand;"/>
+                              </HBox>
+                           </GridPane>
+                        </content>
+                     </TitledPane>
+
+                     <!-- Profile & Security -->
+                     <TitledPane text="Profile &amp; Security" expanded="false"
+                                 style="-fx-base:#1b2256; -fx-background-color:#1b2256; -fx-text-fill:white;">
+                        <content>
+                           <GridPane hgap="12" vgap="10"
+                                     style="-fx-background-color:#141a47; -fx-background-radius:10; -fx-padding:14;">
+                              <columnConstraints>
+                                 <ColumnConstraints prefWidth="180"/>
+                                 <ColumnConstraints percentWidth="100"/>
+                              </columnConstraints>
+
+                              <Label text="Profile Image:" textFill="#e8ebff" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                              <HBox spacing="10" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                                 <ImageView fx:id="profileImageView" fitWidth="64" fitHeight="64" preserveRatio="true"
+                                            style="-fx-background-color:#202761; -fx-background-radius:8; -fx-padding:4;"/>
+                                 <Button text="Upload" onAction="#uploadProfileImageEvent"
+                                         style="-fx-background-color:#4b29df; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius:8; -fx-padding:6 12 6 12; -fx-cursor:hand;"/>
+                              </HBox>
+
+                              <Separator GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.columnSpan="2" style="-fx-opacity:0.25;"/>
+
+                              <Label text="New Password:" textFill="#e8ebff" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                              <PasswordField fx:id="newPasswordField" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                                             style="-fx-background-color:#202761; -fx-text-fill:white; -fx-background-radius:8; -fx-border-color:#2b3483; -fx-border-radius:8;"/>
+
+                              <Label text="Confirm Password:" textFill="#e8ebff" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                              <PasswordField fx:id="confirmPasswordField" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                                             style="-fx-background-color:#202761; -fx-text-fill:white; -fx-background-radius:8; -fx-border-color:#2b3483; -fx-border-radius:8;"/>
+
+                              <Button text="Change Password" onAction="#changePasswordEvent" GridPane.rowIndex="4" GridPane.columnIndex="1"
+                                      style="-fx-background-color:#00c853; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius:8; -fx-padding:6 12 6 12; -fx-cursor:hand;"/>
+                           </GridPane>
+                        </content>
+                     </TitledPane>
+
+                     <!-- Backup -->
+                     <TitledPane text="Backup" expanded="false"
+                                 style="-fx-base:#1b2256; -fx-background-color:#1b2256; -fx-text-fill:white;">
+                        <content>
+                           <HBox spacing="10" alignment="CENTER_LEFT"
+                                 style="-fx-background-color:#141a47; -fx-background-radius:10; -fx-padding:12;">
+                              <Label text="Backup to folder:" textFill="#e8ebff"/>
+                              <TextField fx:id="backupFolderField" promptText="Choose folder" HBox.hgrow="ALWAYS"
+                                         style="-fx-background-color:#202761; -fx-text-fill:white; -fx-background-radius:8; -fx-border-color:#2b3483; -fx-border-radius:8;"/>
+                              <Button text="Browse" onAction="#browseBackupFolderEvent"
+                                      style="-fx-background-color:#4b29df; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius:8; -fx-padding:6 12 6 12; -fx-cursor:hand;"/>
+                              <Button text="Backup Now" onAction="#backupNowEvent"
+                                      style="-fx-background-color:#00c853; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius:8; -fx-padding:6 12 6 12; -fx-cursor:hand;"/>
+                           </HBox>
+                        </content>
+                     </TitledPane>
+
+                  </VBox>
+               </content>
+            </ScrollPane>
+
+         </children>
+      </AnchorPane>
+
+   </children>
 </AnchorPane>

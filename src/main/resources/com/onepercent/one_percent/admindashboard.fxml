@@ -1,298 +1,364 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.URL?>
 <?import javafx.scene.chart.BarChart?>
 <?import javafx.scene.chart.CategoryAxis?>
 <?import javafx.scene.chart.NumberAxis?>
-<?import javafx.scene.chart.PieChart?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
 
-<AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.onepercent.one_percent.Controllers.AdminDashboardController">
+<AnchorPane prefHeight="720.0" prefWidth="1280.0"
+            xmlns="http://javafx.com/javafx/24.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.onepercent.one_percent.Controllers.AdminDashboardController"
+            style="-fx-background-color: linear-gradient(to bottom, #0d1130, #0a0e23);">
+
    <children>
-      <AnchorPane prefHeight="720.0" prefWidth="324.0" styleClass="sidebar" stylesheets="@zadmin.css">
+
+      <!-- ============== SIDEBAR ============== -->
+      <AnchorPane prefHeight="720.0" prefWidth="280.0"
+                  style="-fx-background-color: linear-gradient(to bottom, #131937, #101430);
+                       -fx-border-color: rgba(255,255,255,0.08); -fx-border-width: 0 1 0 0;">
          <children>
-            <ImageView fitHeight="116.0" fitWidth="114.0" layoutX="105.0" layoutY="33.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@images/user.png" />
-               </image>
+
+            <ImageView fitHeight="96.0" fitWidth="96.0" layoutX="92.0" layoutY="28.0" preserveRatio="true">
+               <image><Image url="@images/user.png"/></image>
             </ImageView>
-            <Label layoutX="116.0" layoutY="159.0" prefHeight="14.0" prefWidth="92.0" text="Welcome">
-               <font>
-                  <Font size="14.0" />
-               </font>
+
+            <Label layoutX="102.0" layoutY="130.0" text="Welcome" textFill="#dfe3f0">
+               <font><Font name="Arial" size="13.0"/></font>
             </Label>
-            <Label layoutX="124.0" layoutY="174.0" text="Admin">
-               <font>
-                  <Font size="24.0" />
-               </font>
+            <Label layoutX="108.0" layoutY="150.0" text="Admin" textFill="#ffffff">
+               <font><Font name="Arial Bold" size="20.0"/></font>
             </Label>
-            <Separator layoutX="62.0" layoutY="215.0" prefWidth="200.0" />
-            <VBox layoutX="11.0" layoutY="227.0" prefHeight="465.0" prefWidth="311.0" styleClass="sidebar" stylesheets="@zadmin.css">
-               <children>
-                  <AnchorPane prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
-                     <children>
-                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#HomeEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PP" stylesheets="@zadmin.css" text="HOME" textFill="#2d1aff">
-                           <font>
-                              <Font name="Arial Bold" size="15.0" />
-                           </font>
-                        </Button>
-                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/home.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-                  <AnchorPane layoutX="10.0" layoutY="10.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
-                     <children>
-                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#clientEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PP" stylesheets="@zadmin.css" text="CLIENT" textFill="#2d0adc">
-                           <font>
-                              <Font name="Arial Bold" size="22.0" />
-                           </font>
-                        </Button>
-                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/clientblue.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-                  <AnchorPane layoutX="10.0" layoutY="76.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
-                     <children>
-                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#employeeEvent" prefHeight="47.0" prefWidth="276.0" styleClass="EM-box" stylesheets="@zadmin.css" text="EMPLOYEE" textFill="#2d0adc">
-                           <font>
-                              <Font name="Arial Bold" size="22.0" />
-                           </font>
-                        </Button>
-                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/clientblue1.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-                  <AnchorPane layoutX="10.0" layoutY="143.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
-                     <children>
-                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#projectEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PR" stylesheets="@zadmin.css" text="PROJECT" textFill="#2d0adc">
-                           <font>
-                              <Font name="Arial Bold" size="22.0" />
-                           </font>
-                        </Button>
-                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/projectblue.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-                  <AnchorPane layoutX="10.0" layoutY="209.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
-                     <children>
-                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#reportEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PP" stylesheets="@zadmin.css" text="REPORT" textFill="#2d0adc">
-                           <font>
-                              <Font name="Arial Bold" size="22.0" />
-                           </font>
-                        </Button>
-                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/report-color.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-                  <AnchorPane prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
-                     <children>
-                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#settingEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PR" stylesheets="@zadmin.css" text="SETTING" textFill="#2d0adc">
-                           <font>
-                              <Font name="Arial Bold" size="22.0" />
-                           </font>
-                        </Button>
-                        <ImageView fitHeight="33.0" fitWidth="50.0" layoutX="65.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/SETTING.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-                  <AnchorPane layoutX="10.0" layoutY="342.0" prefHeight="66.0" prefWidth="300.0" stylesheets="@zlogin.css">
-                     <children>
-                        <Button layoutX="12.0" layoutY="9.0" mnemonicParsing="false" onAction="#logOutEvent" prefHeight="47.0" prefWidth="276.0" styleClass="PR" stylesheets="@zadmin.css" text="LOG OUT" textFill="#2d0adc">
-                           <font>
-                              <Font name="Arial Bold" size="22.0" />
-                           </font>
-                        </Button>
-                        <ImageView fitHeight="32.0" fitWidth="66.0" layoutX="64.0" layoutY="17.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/LG.png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-               </children>
+
+            <Separator layoutX="40.0" layoutY="182.0" prefWidth="200.0"/>
+
+            <VBox layoutX="12.0" layoutY="200.0" spacing="12.0">
+
+               <!-- HOME -->
+               <AnchorPane prefHeight="58.0" prefWidth="256.0">
+                  <children>
+                     <Button text="HOME" onAction="#HomeEvent"
+                             layoutX="8.0" layoutY="7.0" prefHeight="44.0" prefWidth="240.0"
+                             style="-fx-background-color:#2f3560; -fx-border-color:#475097; -fx-border-width:1;
+                             -fx-background-radius:10; -fx-border-radius:10; -fx-text-fill:white;
+                             -fx-font-size:15px; -fx-font-weight:bold; -fx-alignment:CENTER_LEFT;
+                             -fx-padding:0 16 0 56; -fx-cursor:hand;">
+                        <font><Font name="Arial Bold" size="15.0"/></font>
+                     </Button>
+                     <AnchorPane layoutX="20.0" layoutY="13.0" prefWidth="30.0" prefHeight="30.0"
+                                 style="-fx-background-color:#3f4791; -fx-background-radius:6;">
+                        <children>
+                           <ImageView layoutX="2.0" layoutY="2.0" fitHeight="26.0" fitWidth="26.0" preserveRatio="true">
+                              <image><Image url="@images/home.png"/></image>
+                           </ImageView>
+                        </children>
+                     </AnchorPane>
+                  </children>
+               </AnchorPane>
+
+               <!-- CLIENT -->
+               <AnchorPane prefHeight="58.0" prefWidth="256.0">
+                  <children>
+                     <Button text="CLIENT" onAction="#clientEvent"
+                             layoutX="8.0" layoutY="7.0" prefHeight="44.0" prefWidth="240.0"
+                             style="-fx-background-color:#262c57; -fx-border-color:#3a4273; -fx-border-width:1;
+                             -fx-background-radius:10; -fx-border-radius:10; -fx-text-fill:#f1f3ff;
+                             -fx-font-size:15px; -fx-font-weight:bold; -fx-alignment:CENTER_LEFT;
+                             -fx-padding:0 16 0 56; -fx-cursor:hand;">
+                        <font><Font name="Arial Bold" size="15.0"/></font>
+                     </Button>
+                     <AnchorPane layoutX="20.0" layoutY="13.0" prefWidth="30.0" prefHeight="30.0"
+                                 style="-fx-background-color:#3f4791; -fx-background-radius:6;">
+                        <children>
+                           <ImageView layoutX="2.0" layoutY="2.0" fitHeight="26.0" fitWidth="26.0" preserveRatio="true">
+                              <image><Image url="@images/clientblue.png"/></image>
+                           </ImageView>
+                        </children>
+                     </AnchorPane>
+                  </children>
+               </AnchorPane>
+
+               <!-- EMPLOYEE -->
+               <AnchorPane prefHeight="58.0" prefWidth="256.0">
+                  <children>
+                     <Button text="EMPLOYEE" onAction="#employeeEvent"
+                             layoutX="8.0" layoutY="7.0" prefHeight="44.0" prefWidth="240.0"
+                             style="-fx-background-color:#262c57; -fx-border-color:#3a4273; -fx-border-width:1;
+                             -fx-background-radius:10; -fx-border-radius:10; -fx-text-fill:#f1f3ff;
+                             -fx-font-size:15px; -fx-font-weight:bold; -fx-alignment:CENTER_LEFT;
+                             -fx-padding:0 16 0 56; -fx-cursor:hand;">
+                        <font><Font name="Arial Bold" size="15.0"/></font>
+                     </Button>
+                     <AnchorPane layoutX="20.0" layoutY="13.0" prefWidth="30.0" prefHeight="30.0"
+                                 style="-fx-background-color:#3f4791; -fx-background-radius:6;">
+                        <children>
+                           <ImageView layoutX="2.0" layoutY="2.0" fitHeight="26.0" fitWidth="26.0" preserveRatio="true">
+                              <image><Image url="@images/clientblue1.png"/></image>
+                           </ImageView>
+                        </children>
+                     </AnchorPane>
+                  </children>
+               </AnchorPane>
+
+               <!-- PROJECT -->
+               <AnchorPane prefHeight="58.0" prefWidth="256.0">
+                  <children>
+                     <Button text="PROJECT" onAction="#projectEvent"
+                             layoutX="8.0" layoutY="7.0" prefHeight="44.0" prefWidth="240.0"
+                             style="-fx-background-color:#262c57; -fx-border-color:#3a4273; -fx-border-width:1;
+                             -fx-background-radius:10; -fx-border-radius:10; -fx-text-fill:#f1f3ff;
+                             -fx-font-size:15px; -fx-font-weight:bold; -fx-alignment:CENTER_LEFT;
+                             -fx-padding:0 16 0 56; -fx-cursor:hand;">
+                        <font><Font name="Arial Bold" size="15.0"/></font>
+                     </Button>
+                     <AnchorPane layoutX="20.0" layoutY="13.0" prefWidth="30.0" prefHeight="30.0"
+                                 style="-fx-background-color:#3f4791; -fx-background-radius:6;">
+                        <children>
+                           <ImageView layoutX="2.0" layoutY="2.0" fitHeight="26.0" fitWidth="26.0" preserveRatio="true">
+                              <image><Image url="@images/projectblue.png"/></image>
+                           </ImageView>
+                        </children>
+                     </AnchorPane>
+                  </children>
+               </AnchorPane>
+
+               <!-- REPORT -->
+               <AnchorPane prefHeight="58.0" prefWidth="256.0">
+                  <children>
+                     <Button text="REPORT" onAction="#reportEvent"
+                             layoutX="8.0" layoutY="7.0" prefHeight="44.0" prefWidth="240.0"
+                             style="-fx-background-color:#262c57; -fx-border-color:#3a4273; -fx-border-width:1;
+                             -fx-background-radius:10; -fx-border-radius:10; -fx-text-fill:#f1f3ff;
+                             -fx-font-size:15px; -fx-font-weight:bold; -fx-alignment:CENTER_LEFT;
+                             -fx-padding:0 16 0 56; -fx-cursor:hand;">
+                        <font><Font name="Arial Bold" size="15.0"/></font>
+                     </Button>
+                     <AnchorPane layoutX="20.0" layoutY="13.0" prefWidth="30.0" prefHeight="30.0"
+                                 style="-fx-background-color:#3f4791; -fx-background-radius:6;">
+                        <children>
+                           <ImageView layoutX="2.0" layoutY="2.0" fitHeight="26.0" fitWidth="26.0" preserveRatio="true">
+                              <image><Image url="@images/report-color.png"/></image>
+                           </ImageView>
+                        </children>
+                     </AnchorPane>
+                  </children>
+               </AnchorPane>
+
+               <!-- SETTING -->
+               <AnchorPane prefHeight="58.0" prefWidth="256.0">
+                  <children>
+                     <Button text="SETTING" onAction="#settingEvent"
+                             layoutX="8.0" layoutY="7.0" prefHeight="44.0" prefWidth="240.0"
+                             style="-fx-background-color:#262c57; -fx-border-color:#3a4273; -fx-border-width:1;
+                             -fx-background-radius:10; -fx-border-radius:10; -fx-text-fill:#f1f3ff;
+                             -fx-font-size:15px; -fx-font-weight:bold; -fx-alignment:CENTER_LEFT;
+                             -fx-padding:0 16 0 56; -fx-cursor:hand;">
+                        <font><Font name="Arial Bold" size="15.0"/></font>
+                     </Button>
+                     <AnchorPane layoutX="20.0" layoutY="13.0" prefWidth="30.0" prefHeight="30.0"
+                                 style="-fx-background-color:#3f4791; -fx-background-radius:6;">
+                        <children>
+                           <ImageView layoutX="2.0" layoutY="2.0" fitHeight="26.0" fitWidth="26.0" preserveRatio="true">
+                              <image><Image url="@images/SETTING.png"/></image>
+                           </ImageView>
+                        </children>
+                     </AnchorPane>
+                  </children>
+               </AnchorPane>
+
+               <!-- LOG OUT -->
+               <AnchorPane prefHeight="58.0" prefWidth="256.0">
+                  <children>
+                     <Button text="LOG OUT" onAction="#logOutEvent"
+                             layoutX="8.0" layoutY="7.0" prefHeight="44.0" prefWidth="240.0"
+                             style="-fx-background-color:#262c57; -fx-border-color:#3a4273; -fx-border-width:1;
+                             -fx-background-radius:10; -fx-border-radius:10; -fx-text-fill:#f1f3ff;
+                             -fx-font-size:15px; -fx-font-weight:bold; -fx-alignment:CENTER_LEFT;
+                             -fx-padding:0 16 0 56; -fx-cursor:hand;">
+                        <font><Font name="Arial Bold" size="15.0"/></font>
+                     </Button>
+                     <AnchorPane layoutX="20.0" layoutY="13.0" prefWidth="30.0" prefHeight="30.0"
+                                 style="-fx-background-color:#3f4791; -fx-background-radius:6;">
+                        <children>
+                           <ImageView layoutX="2.0" layoutY="2.0" fitHeight="26.0" fitWidth="26.0" preserveRatio="true">
+                              <image><Image url="@images/LG.png"/></image>
+                           </ImageView>
+                        </children>
+                     </AnchorPane>
+                  </children>
+               </AnchorPane>
+
             </VBox>
          </children>
       </AnchorPane>
-      <AnchorPane fx:id="homePane" layoutX="324.0" prefHeight="720.0" prefWidth="956.0">
+
+      <!-- ============== MAIN CONTENT ============== -->
+      <AnchorPane fx:id="homePane" layoutX="280.0" prefHeight="720.0" prefWidth="1000.0"
+                  style="-fx-background-color: linear-gradient(to bottom, #0b1034, #0a0e27);">
          <children>
-            <AnchorPane layoutX="3.0" layoutY="75.0" prefHeight="290.0" prefWidth="949.0" style="-fx-background-radius: 30; -fx-background-color: #c733b0;">
+
+            <!-- Top Bar -->
+            <AnchorPane layoutX="10.0" layoutY="10.0" prefHeight="64.0" prefWidth="980.0"
+                        style="-fx-background-color:#192052; -fx-background-radius:12;">
                <children>
-                  <Label layoutX="85.0" layoutY="17.0" prefHeight="46.0" prefWidth="288.0" text="OVERVIEW SUMMARY " textFill="WHITE">
-                     <font>
-                        <Font name="Bell MT" size="24.0" />
-                     </font>
+                  <Label text="ONE PERCENT ADMIN DASHBOARD" layoutX="30.0" layoutY="18.0" textFill="white">
+                     <font><Font name="Arial Bold" size="18.0"/></font>
                   </Label>
-                  <ImageView fitHeight="38.0" fitWidth="39.0" layoutX="38.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@images/report-color.png" />
-                     </image>
+                  <ImageView layoutX="730.0" layoutY="16.0" fitHeight="28.0" fitWidth="28.0" preserveRatio="true">
+                     <image><Image url="@images/clock.png"/></image>
                   </ImageView>
-                  <AnchorPane layoutX="71.0" layoutY="80.0" prefHeight="174.0" prefWidth="232.0" style="-fx-background-color: #1f1f1f; -fx-border-radius: 30; -fx-border-color: #ffffff;">
-                     <children>
-                        <ImageView fitHeight="33.0" fitWidth="33.0" layoutX="6.0" layoutY="2.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/clientblue.png" />
-                           </image>
-                        </ImageView>
-                        <Label layoutX="53.0" layoutY="12.0" text="Number Of  Clients :" textFill="#27d96c">
-                           <font>
-                              <Font name="Roboto Regular" size="14.0" />
-                           </font>
-                        </Label>
-                        <Label layoutX="39.0" layoutY="42.0" prefHeight="33.0" prefWidth="72.0" text="Total" textFill="WHITE">
-                           <font>
-                              <Font name="Roboto Bold" size="30.0" />
-                           </font>
-                        </Label>
-                        <Label fx:id="totalgameLabel1" layoutX="51.0" layoutY="90.0" prefHeight="36.0" prefWidth="126.0" text="45" textFill="WHITE">
-                           <font>
-                              <Font name="Roboto Bold" size="25.0" />
-                           </font>
-                        </Label>
-                        <Label layoutX="71.0" layoutY="138.0" prefHeight="18.0" prefWidth="170.0" text="Small Step, Big Impact" textFill="#abae88">
-                           <font>
-                              <Font name="Roboto Regular" size="14.0" />
-                           </font>
-                        </Label>
-                        <ImageView fitHeight="46.0" fitWidth="45.0" layoutX="9.0" layoutY="121.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@oplogo%20(2).png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-                  <AnchorPane layoutX="351.0" layoutY="81.0" prefHeight="174.0" prefWidth="232.0" style="-fx-background-color: #1f1f1f; -fx-border-radius: 30; -fx-border-color: #ffffff;">
-                     <children>
-                        <ImageView fitHeight="33.0" fitWidth="33.0" layoutX="6.0" layoutY="2.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/projectblu1.png" />
-                           </image>
-                        </ImageView>
-                        <Label layoutX="53.0" layoutY="12.0" text="Number of Project :" textFill="#27d96c">
-                           <font>
-                              <Font name="Roboto Regular" size="14.0" />
-                           </font>
-                        </Label>
-                        <Label layoutX="39.0" layoutY="42.0" prefHeight="33.0" prefWidth="72.0" text="Total" textFill="WHITE">
-                           <font>
-                              <Font name="Roboto Bold" size="30.0" />
-                           </font>
-                        </Label>
-                        <Label fx:id="totalgameLabel11" layoutX="51.0" layoutY="90.0" prefHeight="36.0" prefWidth="126.0" text="45" textFill="WHITE">
-                           <font>
-                              <Font name="Roboto Bold" size="25.0" />
-                           </font>
-                        </Label>
-                        <Label layoutX="71.0" layoutY="138.0" prefHeight="18.0" prefWidth="170.0" text="Small Step, Big Impact" textFill="#abae88">
-                           <font>
-                              <Font name="Roboto Regular" size="14.0" />
-                           </font>
-                        </Label>
-                        <ImageView fitHeight="46.0" fitWidth="45.0" layoutX="9.0" layoutY="121.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@oplogo%20(2).png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-                  <AnchorPane layoutX="626.0" layoutY="81.0" prefHeight="174.0" prefWidth="232.0" style="-fx-background-color: #1f1f1f; -fx-border-radius: 30; -fx-border-color: #ffffff;">
-                     <children>
-                        <ImageView fitHeight="33.0" fitWidth="33.0" layoutX="6.0" layoutY="2.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/clientblue1.png" />
-                           </image>
-                        </ImageView>
-                        <Label layoutX="53.0" layoutY="12.0" text="Number of Employee :" textFill="#27d96c">
-                           <font>
-                              <Font name="Roboto Regular" size="14.0" />
-                           </font>
-                        </Label>
-                        <Label layoutX="39.0" layoutY="42.0" prefHeight="33.0" prefWidth="72.0" text="Total" textFill="WHITE">
-                           <font>
-                              <Font name="Roboto Bold" size="30.0" />
-                           </font>
-                        </Label>
-                        <Label fx:id="totalgameLabel111" layoutX="51.0" layoutY="90.0" prefHeight="36.0" prefWidth="126.0" text="45" textFill="WHITE">
-                           <font>
-                              <Font name="Roboto Bold" size="25.0" />
-                           </font>
-                        </Label>
-                        <Label layoutX="71.0" layoutY="138.0" prefHeight="18.0" prefWidth="170.0" text="Small Step, Big Impact" textFill="#abae88">
-                           <font>
-                              <Font name="Roboto Regular" size="14.0" />
-                           </font>
-                        </Label>
-                        <ImageView fitHeight="46.0" fitWidth="45.0" layoutX="9.0" layoutY="121.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@oplogo%20(2).png" />
-                           </image>
-                        </ImageView>
-                     </children>
-                  </AnchorPane>
-               </children>
-            </AnchorPane>
-            <AnchorPane layoutX="3.0" layoutY="2.0" prefHeight="66.0" prefWidth="950.0" style="-fx-background-color: #c733b0; -fx-border-radius: 30; -fx-border-color: #000000; -fx-background-radius: 30;">
-               <children>
-                  <Label layoutX="33.0" layoutY="13.0" prefHeight="46.0" prefWidth="385.0" text="ONE PERCENT ADMIN DASHBOARD " textFill="#fafafa">
-                     <font>
-                        <Font name="Bell MT Italic" size="18.0" />
-                     </font>
-                  </Label>
-                  <ImageView fitHeight="32.0" fitWidth="30.0" layoutX="722.0" layoutY="18.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@images/clock.png" />
-                     </image>
-                  </ImageView>
-                  <Label fx:id="labelTime" layoutX="766.0" layoutY="20.0" text="12-12-12">
-                     <font>
-                        <Font name="Arial Black" size="22.0" />
-                     </font>
+                  <Label fx:id="labelTime" layoutX="770.0" layoutY="17.0" text="12-12-12" textFill="#2ed7c0">
+                     <font><Font name="Arial Bold" size="20.0"/></font>
                   </Label>
                </children>
             </AnchorPane>
-            <AnchorPane layoutX="2.0" layoutY="373.0" prefHeight="338.0" prefWidth="950.0" style="-fx-background-color: #c733b0; -fx-background-radius: 30; -fx-border-radius: 30;">
+
+            <!-- KPI section with horizontal scroll (FontAwesome) -->
+            <AnchorPane layoutX="10.0" layoutY="84.0" prefHeight="250.0" prefWidth="980.0"
+                        style="-fx-background-color: linear-gradient(to bottom,#242a62,#2a3185); -fx-background-radius:14;">
                <children>
-                  <BarChart fx:id="barChart" layoutX="54.0" layoutY="24.0" prefHeight="290.0" prefWidth="365.0">
-                    <xAxis>
-                      <CategoryAxis side="BOTTOM" />
-                    </xAxis>
-                    <yAxis>
-                      <NumberAxis side="LEFT" />
-                    </yAxis>
+                  <Label text="OVERVIEW SUMMARY" layoutX="70.0" layoutY="18.0" textFill="white">
+                     <font><Font name="Arial Bold" size="20.0"/></font>
+                  </Label>
+                  <ImageView layoutX="30.0" layoutY="21.0" fitHeight="28.0" fitWidth="28.0" preserveRatio="true">
+                     <image><Image url="@images/report-color.png"/></image>
+                  </ImageView>
+
+                  <ScrollPane layoutX="20.0" layoutY="60.0" prefHeight="170.0" prefWidth="940.0"
+                              hbarPolicy="AS_NEEDED" vbarPolicy="NEVER" pannable="true"
+                              style="-fx-background: transparent; -fx-background-color: transparent;">
+                     <content>
+                        <HBox spacing="12.0" style="-fx-padding: 0 10 0 0;">
+
+                           <!-- Project -->
+                           <AnchorPane prefHeight="150.0" prefWidth="180.0"
+                                       style="-fx-background-color:#192052; -fx-background-radius:12;">
+                              <children>
+                                 <FontAwesomeIconView glyphName="CUBES" layoutX="16.0" layoutY="34.0" size="20.0"
+                                                      style="-fx-fill:#8fb3ff;"/>
+                                 <Label text="Total Project" layoutX="44.0" layoutY="16.0" textFill="#cbd3ff">
+                                    <font><Font name="Arial" size="13.0"/></font>
+                                 </Label>
+                                 <Label fx:id="totalProjectLabel" text="45" layoutX="72.0" layoutY="82.0" textFill="white">
+                                    <font><Font name="Arial Bold" size="26.0"/></font>
+                                 </Label>
+                              </children>
+                           </AnchorPane>
+
+                           <!-- Client -->
+                           <AnchorPane prefHeight="150.0" prefWidth="180.0"
+                                       style="-fx-background-color:#192052; -fx-background-radius:12;">
+                              <children>
+                                 <FontAwesomeIconView glyphName="USER" layoutX="16.0" layoutY="34.0" size="20.0"
+                                                      style="-fx-fill:#8fffe5;"/>
+                                 <Label text="Total Client" layoutX="44.0" layoutY="16.0" textFill="#cbd3ff">
+                                    <font><Font name="Arial" size="13.0"/></font>
+                                 </Label>
+                                 <Label fx:id="totalClientLabel" text="45" layoutX="72.0" layoutY="82.0" textFill="white">
+                                    <font><Font name="Arial Bold" size="26.0"/></font>
+                                 </Label>
+                              </children>
+                           </AnchorPane>
+
+                           <!-- Employee -->
+                           <AnchorPane prefHeight="150.0" prefWidth="180.0"
+                                       style="-fx-background-color:#192052; -fx-background-radius:12;">
+                              <children>
+                                 <FontAwesomeIconView glyphName="USERS" layoutX="16.0" layoutY="34.0" size="20.0"
+                                                      style="-fx-fill:#ffd48f;"/>
+                                 <Label text="Total Emp" layoutX="44.0" layoutY="16.0" textFill="#cbd3ff">
+                                    <font><Font name="Arial" size="13.0"/></font>
+                                 </Label>
+                                 <Label fx:id="totalEmpLabel" text="45" layoutX="72.0" layoutY="82.0" textFill="white">
+                                    <font><Font name="Arial Bold" size="26.0"/></font>
+                                 </Label>
+                              </children>
+                           </AnchorPane>
+
+                           <!-- Contract Value -->
+                           <AnchorPane prefHeight="150.0" prefWidth="180.0"
+                                       style="-fx-background-color:#192052; -fx-background-radius:12;">
+                              <children>
+                                 <FontAwesomeIconView glyphName="MONEY" layoutX="16.0" layoutY="34.0" size="20.0"
+                                                      style="-fx-fill:#9fff9f;"/>
+                                 <Label text="Contract Value" layoutX="44.0" layoutY="16.0" textFill="#cbd3ff">
+                                    <font><Font name="Arial" size="13.0"/></font>
+                                 </Label>
+                                 <Label fx:id="totalContractValueLabel" text="45,000" layoutX="54.0" layoutY="82.0" textFill="white">
+                                    <font><Font name="Arial Bold" size="22.0"/></font>
+                                 </Label>
+                              </children>
+                           </AnchorPane>
+
+                           <!-- Profit -->
+                           <AnchorPane prefHeight="150.0" prefWidth="180.0"
+                                       style="-fx-background-color:#192052; -fx-background-radius:12;">
+                              <children>
+                                 <FontAwesomeIconView glyphName="LINE_CHART" layoutX="16.0" layoutY="34.0" size="20.0"
+                                                      style="-fx-fill:#ffa9d1;"/>
+                                 <Label text="Total Profit" layoutX="44.0" layoutY="16.0" textFill="#cbd3ff">
+                                    <font><Font name="Arial" size="13.0"/></font>
+                                 </Label>
+                                 <Label fx:id="totalProfitLabel" text="45,000" layoutX="52.0" layoutY="82.0" textFill="white">
+                                    <font><Font name="Arial Bold" size="22.0"/></font>
+                                 </Label>
+                              </children>
+                           </AnchorPane>
+
+                        </HBox>
+                     </content>
+                  </ScrollPane>
+
+               </children>
+            </AnchorPane>
+
+            <!-- Chart & Table (wider) -->
+            <AnchorPane layoutX="10.0" layoutY="350.0" prefHeight="340.0" prefWidth="980.0"
+                        style="-fx-background-color:#151a44; -fx-background-radius:12;">
+               <children>
+                  <Label text="Revenue vs Cost (This Year)" layoutX="96.0" layoutY="16.0" textFill="white">
+                     <font><Font name="Arial Bold" size="16.0"/></font>
+                  </Label>
+                  <Label text="Top Projects (by Value)" layoutX="600.0" layoutY="16.0" textFill="white">
+                     <font><Font name="Arial Bold" size="16.0"/></font>
+                  </Label>
+
+                  <!-- BarChart -->
+                  <BarChart fx:id="revenueCostChart" layoutX="28.0" layoutY="44.0"
+                            prefHeight="270.0" prefWidth="470.0"
+                            style="-fx-background-color: #1b2154; -fx-background-radius:10;">
+                     <xAxis><CategoryAxis side="BOTTOM"/></xAxis>
+                     <yAxis><NumberAxis side="LEFT"/></yAxis>
                   </BarChart>
-                  <PieChart fx:id="piechart" layoutX="548.0" layoutY="48.0" prefHeight="242.0" prefWidth="288.0" style="-fx-background-color: #ffffff;" />
+
+                  <!-- TableView -->
+                  <TableView fx:id="topProjectView" layoutX="538.0" layoutY="44.0"
+                             prefHeight="270.0" prefWidth="404.0"
+                             style="-fx-background-color: #192052; -fx-background-radius:10; -fx-border-radius:10;
+                              -fx-border-color: #2b3483; -fx-border-width:1;
+                              -fx-control-inner-background: #202761;
+                              -fx-control-inner-background-alt: #1d2357;
+                              -fx-table-cell-border-color: #2b3483;">
+                     <columns>
+                        <TableColumn fx:id="topProjectIdColoum" text="ID" prefWidth="90.0"/>
+                        <TableColumn fx:id="topProjectProjectColoum" text="PROJECT" prefWidth="170.0"/>
+                        <TableColumn fx:id="topProjectValueColoum" text="VALUE" prefWidth="144.0"/>
+                     </columns>
+                     <placeholder>
+                        <Label text="No projects found" textFill="#cfd6ff">
+                           <font><Font name="Arial" size="13.0"/></font>
+                        </Label>
+                     </placeholder>
+                  </TableView>
                </children>
             </AnchorPane>
+
          </children>
-         <stylesheets>
-            <URL value="@zhome.css" />
-            <URL value="@wstyle.css" />
-         </stylesheets>
       </AnchorPane>
+
    </children>
 </AnchorPane>

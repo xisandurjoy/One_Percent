@@ -1,26 +1,24 @@
-// src/main/java/com/onepercent/one_percent/Controllers/LoginController.java
 package com.onepercent.one_percent.Controllers;
 
 import com.onepercent.one_percent.HelloApplication;
 import com.onepercent.one_percent.models.User;
 import com.onepercent.one_percent.services.UserService;
+import com.onepercent.one_percent.utility.Session;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 
+import java.util.Locale;
 import java.util.Optional;
 
 public class LoginController {
 
     @FXML private Label emailError;
-    @FXML private TextField emailField;
-
+    @FXML private TextField emailField;          // email OR phone
     @FXML private Label passwordError;
     @FXML private PasswordField passwordField;
-
-    // FXML-এ ChoiceBox<?> থাকলে এটি ChoiceBox<String> এ আপডেট করে দিও
-    @FXML private ChoiceBox<String> roleChoice;
+    @FXML private ChoiceBox<String> roleChoice;  // optional
 
     private final UserService userService = new UserService();
 
@@ -28,89 +26,94 @@ public class LoginController {
     private void initialize() {
         if (roleChoice != null) {
             roleChoice.getItems().setAll("ADMIN","MANAGER","DESIGNER","EMPLOYEE","CLIENT");
-            // roleChoice.setValue("EMPLOYEE"); // চাইলে ডিফল্ট
+            // roleChoice.setValue("EMPLOYEE");
         }
         clearErrors();
     }
 
-    /** Login button → onAction="#loginEvent" */
     @FXML
     void loginEvent(ActionEvent event) {
         clearErrors();
         if (!validateInputs()) return;
 
-        final String email = emailField.getText().trim();
+        final String login = emailField.getText().trim();  // email or phone
         final String pass  = passwordField.getText();
-        final String role  = (roleChoice == null) ? null : roleChoice.getValue(); // null হলে role-check স্কিপ
+        final String role  = roleChoice==null ? null : roleChoice.getValue();
 
-        Optional<User> auth = userService.authenticate(email, pass, role);
-        if (auth.isPresent()) {
-            routeToDashboard(auth.get());
-        } else {
-            showError("Invalid email, password, or role.");
+        // email/phone—দুটোই কাজ করবে
+        Optional<User> opt = userService.authenticateFlexible(login, pass, null);
+        if (opt.isEmpty()) {
+            showError("Invalid credentials.");
+            return;
+        }
+
+        User u = opt.get();
+        // যদি roleChoice সিলেক্ট করা থাকে, সেটা ম্যাচ করাই
+        if (role != null && !role.isBlank()
+                && !role.equalsIgnoreCase(u.getUserType())) {
+            showError("Selected role doesn’t match this account.");
+            return;
+        }
+
+        // --- Session সেট
+        Session.clear();
+        Session.setCurrentUser(u);
+        //Session.setCurrentEmployeeId(0,"");
+
+        String userRole = (u.getUserType()==null? "" : u.getUserType())
+                .trim().toUpperCase(Locale.ROOT);
+
+        switch (userRole) {
+            case "ADMIN" -> HelloApplication.changeScene("admindashboard");
+
+            case "EMPLOYEE" -> {
+                // user_id থেকে employees.id খুঁজে Session-এ রাখি
+                Integer empId = userService.findEmployeeIdByUserId(u.getId()).orElse(null);
+                Session.setEmployeeId(empId);
+                HelloApplication.changeScene("employeeDashboard");
+            }
+
+            case "CLIENT" -> HelloApplication.changeScene("clientDashboard.fxml");
+
+            case "MANAGER" -> HelloApplication.changeScene("managerDashboard.fxml");
+
+            case "DESIGNER" -> HelloApplication.changeScene("designerDashboard.fxml");
+
+            default -> {
+                showError("Unknown role: " + userRole);
+                Session.clear();
+            }
         }
     }
 
-    /** "Create account" link/label → onMouseClicked="#regEvent" */
     @FXML
-    void regEvent(MouseEvent event) {
-        HelloApplication.changeScene("registration");
-    }
+    void regEvent(MouseEvent event) { HelloApplication.changeScene("registration"); }
 
-    /** "Forgot password?" link/label → onMouseClicked="#forgotEvent" */
     @FXML
-    void forgotEvent(MouseEvent event) {
+    void forgotEvent(MouseEvent event) { HelloApplication.changeScene("forgot"); }
 
-        HelloApplication.changeScene("forgot");
-
-        //showInfo("Forgot Password feature coming soon.");
-    }
-
-    /* ---------------- Helpers ---------------- */
+    /* ------------ helpers ------------ */
 
     private boolean validateInputs() {
         boolean ok = true;
-
-        String email = emailField.getText() == null ? "" : emailField.getText().trim();
-        if (email.isEmpty() || !email.matches("^[\\w._%+-]+@[\\w.-]+\\.[A-Za-z]{2,}$")) {
-            emailError.setText("Enter a valid email");
+        String login = emailField.getText()==null? "" : emailField.getText().trim();
+        if (login.isEmpty()) {
+            emailError.setText("Enter email or phone");
             ok = false;
         }
-
         String pass = passwordField.getText();
-        if (pass == null || pass.isEmpty()) {
+        if (pass==null || pass.isEmpty()) {
             passwordError.setText("Password required");
             ok = false;
         }
-
-        // রোল বাধ্যতামূলক করলে আনকমেন্ট করো:
-        // if (roleChoice != null && roleChoice.getValue() == null) { showWarn("Select a role"); ok = false; }
-
         return ok;
     }
 
     private void clearErrors() {
-        if (emailError != null) emailError.setText("");
-        if (passwordError != null) passwordError.setText("");
+        if (emailError!=null) emailError.setText("");
+        if (passwordError!=null) passwordError.setText("");
     }
 
-    private void routeToDashboard(User u) {
-        // তোমার resources/com/onepercent/one_percent/ এ যে FXML আছে তার নাম বসাও:
-        String view;
-        switch (u.getUserType()) {
-            case "ADMIN"    -> view = "admindashboard";
-            case "MANAGER"  -> view = "managerDashboard";
-            case "DESIGNER" -> view = "designerDashboard";
-            case "EMPLOYEE" -> view = "employeeDashboard";
-            case "CLIENT"   -> view = "clientDashboard";
-            default         -> view = "admindashboard"; // fallback
-        }
-        HelloApplication.changeScene(view);
-    }
-
-    private void showInfo(String msg) {
-        new Alert(Alert.AlertType.INFORMATION, msg).showAndWait();
-    }
     private void showError(String msg) {
         new Alert(Alert.AlertType.ERROR, msg).showAndWait();
     }

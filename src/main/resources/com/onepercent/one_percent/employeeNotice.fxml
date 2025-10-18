@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1280.0"
+            xmlns="http://javafx.com/javafx/24.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.onepercent.one_percent.Controllers.EmployeeNoticeController">
+
+    <children>
+        <!-- ========== LEFT NAVIGATION (300px) ========== -->
+        <AnchorPane fx:id="navigation" prefHeight="720.0" prefWidth="300.0" styleClass="sidebar" stylesheets="@zadmin.css">
+            <children>
+                <ImageView fitHeight="92.0" fitWidth="92.0" layoutX="104.0" layoutY="28.0" pickOnBounds="true" preserveRatio="true">
+                    <image><Image url="@images/user.png"/></image>
+                </ImageView>
+                <Label layoutX="118.0" layoutY="126.0" text="Welcome">
+                    <font><Font size="13.0"/></font>
+                </Label>
+                <Label fx:id="employeeNameLabel" layoutX="96.0" layoutY="145.0" text="Employee">
+                    <font><Font size="20.0"/></font>
+                </Label>
+                <Separator layoutX="50.0" layoutY="178.0" prefWidth="200.0"/>
+
+                <VBox layoutX="12.0" layoutY="196.0" prefWidth="276.0" spacing="10">
+                    <children>
+                        <Button onAction="#goDashboard" prefHeight="42.0" prefWidth="276.0" text="Dashboard"/>
+                        <Button onAction="#goProjects"  prefHeight="42.0" prefWidth="276.0" text="Projects"/>
+                        <Button onAction="#goMyTasks"  prefHeight="42.0" prefWidth="276.0" text="My Tasks"/>
+                        <Button onAction="#goNotices"  prefHeight="42.0" prefWidth="276.0" text="Notices"/>
+                        <Button onAction="#goProfile"   prefHeight="42.0" prefWidth="276.0" text="Profile"/>
+                        <Button onAction="#goSettings"  prefHeight="42.0" prefWidth="276.0" text="Settings"/>
+                        <Separator/>
+                        <Button onAction="#logOutEvent" prefHeight="42.0" prefWidth="276.0" text="Log Out"/>
+                    </children>
+                </VBox>
+            </children>
+        </AnchorPane>
+
+        <!-- ========== RIGHT CONTENT (980px) ========== -->
+        <AnchorPane fx:id="rightPane" layoutX="300.0" prefHeight="720.0" prefWidth="980.0">
+            <children>
+                <VBox spacing="14.0" prefWidth="960.0" layoutX="10.0" layoutY="10.0">
+                    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+                    <!-- Header -->
+                    <HBox spacing="12">
+                        <Label text="Notices" style="-fx-font-size:20; -fx-font-weight:bold;"/>
+                        <Label fx:id="headerStatusLabel" text="" />
+                        <Pane HBox.hgrow="ALWAYS"/>
+                        <Button text="Open All"    onAction="#onOpenAll"/>
+                        <Button text="Mark Read"   onAction="#onMarkRead"/>
+                        <Button text="Refresh"     onAction="#onRefresh"/>
+                    </HBox>
+
+                    <!-- Filters -->
+                    <TitledPane text="Filter" expanded="true">
+                        <content>
+                            <GridPane hgap="10" vgap="8">
+                                <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                                <columnConstraints>
+                                    <ColumnConstraints prefWidth="120"/>
+                                    <ColumnConstraints percentWidth="35"/>
+                                    <ColumnConstraints prefWidth="120"/>
+                                    <ColumnConstraints percentWidth="35"/>
+                                </columnConstraints>
+
+                                <Label text="From:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <DatePicker fx:id="dpFrom" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <Label text="To:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                <DatePicker fx:id="dpTo" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                                <Label text="Type:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="cmbType" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <Label text="Status:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                                <ComboBox fx:id="cmbStatus" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                                <Label text="Search:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtSearch" promptText="Title / Sender / Keywords" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+                                <HBox spacing="8" GridPane.rowIndex="2" GridPane.columnIndex="3">
+                                    <Button text="Apply" onAction="#onApplyFilter"/>
+                                    <Button text="Clear" onAction="#onClearFilter"/>
+                                </HBox>
+                            </GridPane>
+                        </content>
+                    </TitledPane>
+
+                    <!-- Table + Details split -->
+                    <SplitPane dividerPositions="0.58">
+                        <items>
+                            <!-- Table side -->
+                            <VBox spacing="8">
+                                <TableView fx:id="noticesTable" prefHeight="420.0">
+                                    <columns>
+                                        <TableColumn fx:id="colId"      text="ID"      prefWidth="60"/>
+                                        <TableColumn fx:id="colDate"    text="Date"    prefWidth="120"/>
+                                        <TableColumn fx:id="colTitle"   text="Title"   prefWidth="260"/>
+                                        <TableColumn fx:id="colType"    text="Type"    prefWidth="120"/>
+                                        <TableColumn fx:id="colPriority" text="Priority" prefWidth="100"/>
+                                        <TableColumn fx:id="colStatus"  text="Status"  prefWidth="100"/>
+                                    </columns>
+                                </TableView>
+
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <Button text="Prev"    onAction="#onPrevPage"/>
+                                    <Button text="Next"    onAction="#onNextPage"/>
+                                    <Label  fx:id="lblPage" text="Page 1/1"/>
+                                    <Label  text="•"/>
+                                    <Label  fx:id="lblRows" text="0 rows"/>
+                                </HBox>
+                            </VBox>
+
+                            <!-- Details side -->
+                            <TitledPane text="Notice Details" expanded="true">
+                                <content>
+                                    <GridPane hgap="10" vgap="8">
+                                        <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                                        <columnConstraints>
+                                            <ColumnConstraints prefWidth="120"/>
+                                            <ColumnConstraints percentWidth="100"/>
+                                        </columnConstraints>
+
+                                        <Label text="Title:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                        <Label fx:id="viewTitle" text="" style="-fx-font-weight:bold;"
+                                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                        <Label text="Date:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                        <Label fx:id="viewDate" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                        <Label text="From:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                        <Label fx:id="viewFrom" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                        <Label text="Type:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                        <Label fx:id="viewType" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                        <Label text="Priority:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                        <Label fx:id="viewPriority" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                                        <Label text="Status:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                        <Label fx:id="viewStatus" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                                        <Label text="Message:" GridPane.rowIndex="6" GridPane.columnIndex="0" GridPane.valignment="TOP"/>
+                                        <TextArea fx:id="viewBody" editable="false" prefRowCount="8"
+                                                  GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                                        <Label text="Attachments:" GridPane.rowIndex="7" GridPane.columnIndex="0" GridPane.valignment="TOP"/>
+                                        <ListView fx:id="attachmentsList" prefHeight="120.0"
+                                                  GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                                        <HBox spacing="8" GridPane.rowIndex="8" GridPane.columnIndex="1">
+                                            <Button text="Download" onAction="#onDownloadAttachment"/>
+                                            <Button text="Mark as Read" onAction="#onMarkReadSingle"/>
+                                        </HBox>
+                                    </GridPane>
+                                </content>
+                            </TitledPane>
+                        </items>
+                    </SplitPane>
+                </VBox>
+            </children>
+        </AnchorPane>
+    </children>
+</AnchorPane>

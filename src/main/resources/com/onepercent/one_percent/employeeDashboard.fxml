@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1280.0"
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.onepercent.one_percent.Controllers.EmployeeDashboardController">
+
+    <children>
+
+        <!-- ========== LEFT NAV / SIDEBAR (300px) ========== -->
+        <AnchorPane fx:id="navigation" prefHeight="720.0" prefWidth="300.0" styleClass="sidebar" stylesheets="@zadmin.css">
+            <children>
+                <ImageView fitHeight="92.0" fitWidth="92.0" layoutX="104.0" layoutY="28.0" pickOnBounds="true" preserveRatio="true">
+                    <image><Image url="@images/user.png"/></image>
+                </ImageView>
+
+                <Label layoutX="118.0" layoutY="126.0" text="Welcome">
+                    <font><Font size="13.0"/></font>
+                </Label>
+                <Label fx:id="employeeNameLabel" layoutX="96.0" layoutY="145.0" text="Employee">
+                    <font><Font size="20.0"/></font>
+                </Label>
+                <Separator layoutX="50.0" layoutY="178.0" prefWidth="200.0"/>
+
+                <VBox layoutX="12.0" layoutY="196.0" prefWidth="276.0" spacing="10">
+                    <children>
+                        <Button text="Dashboard"     onAction="#goDashboard"     prefHeight="42.0" prefWidth="276.0"/>
+                        <Button text="My Tasks"       onAction="#goMyTasks"       prefHeight="42.0" prefWidth="276.0"/>
+                        <Button text="Timesheet"      onAction="#goTimesheet"     prefHeight="42.0" prefWidth="276.0"/>
+                        <Button text="Leaves"         onAction="#goLeaves"        prefHeight="42.0" prefWidth="276.0"/>
+                        <Button text="Projects"       onAction="#goProjects"      prefHeight="42.0" prefWidth="276.0"/>
+                        <Button text="Notices"        onAction="#goNotices"       prefHeight="42.0" prefWidth="276.0"/>
+                        <Button text="Profile"        onAction="#goProfile"       prefHeight="42.0" prefWidth="276.0"/>
+                        <Button text="Settings"       onAction="#goSettings"      prefHeight="42.0" prefWidth="276.0"/>
+                        <Separator/>
+                        <Button text="Log Out"        onAction="#logOutEvent"     prefHeight="42.0" prefWidth="276.0"/>
+                    </children>
+                </VBox>
+            </children>
+        </AnchorPane>
+
+        <!-- ========== RIGHT CONTENT (980px) ========== -->
+        <AnchorPane fx:id="dashboardPane" layoutX="300.0" prefHeight="720.0" prefWidth="980.0">
+            <children>
+                <ScrollPane fitToWidth="true" fitToHeight="true" prefWidth="980.0" prefHeight="720.0">
+                    <content>
+                        <VBox spacing="16.0">
+                            <padding><Insets top="18" right="22" bottom="22" left="22"/></padding>
+
+                            <!-- Header -->
+                            <HBox spacing="12">
+                                <Label text="Employee Dashboard">
+                                    <font><Font size="22.0"/></font>
+                                </Label>
+                                <Pane HBox.hgrow="ALWAYS"/>
+                                <TextField fx:id="quickSearchField" promptText="Search tasks / projects…" prefWidth="260.0"/>
+                                <Button text="Search" onAction="#quickSearchEvent"/>
+                            </HBox>
+
+                            <!-- KPI Row -->
+                            <HBox spacing="14">
+                                <AnchorPane prefWidth="220.0" prefHeight="90.0" styleClass="kpi-card">
+                                    <children>
+                                        <Label text="Total Tasks" layoutX="14.0" layoutY="12.0"/>
+                                        <Label fx:id="kpiTotalTasksLabel" text="0" layoutX="14.0" layoutY="42.0">
+                                            <font><Font size="26.0"/></font>
+                                        </Label>
+                                    </children>
+                                </AnchorPane>
+                                <AnchorPane prefWidth="220.0" prefHeight="90.0" styleClass="kpi-card">
+                                    <children>
+                                        <Label text="In Progress" layoutX="14.0" layoutY="12.0"/>
+                                        <Label fx:id="kpiInProgressLabel" text="0" layoutX="14.0" layoutY="42.0">
+                                            <font><Font size="26.0"/></font>
+                                        </Label>
+                                    </children>
+                                </AnchorPane>
+                                <AnchorPane prefWidth="220.0" prefHeight="90.0" styleClass="kpi-card">
+                                    <children>
+                                        <Label text="On-Time %" layoutX="14.0" layoutY="12.0"/>
+                                        <Label fx:id="kpiOnTimePercentLabel" text="0%" layoutX="14.0" layoutY="42.0">
+                                            <font><Font size="26.0"/></font>
+                                        </Label>
+                                    </children>
+                                </AnchorPane>
+                                <AnchorPane prefWidth="220.0" prefHeight="90.0" styleClass="kpi-card">
+                                    <children>
+                                        <Label text="Due Today" layoutX="14.0" layoutY="12.0"/>
+                                        <Label fx:id="kpiDueTodayLabel" text="0" layoutX="14.0" layoutY="42.0">
+                                            <font><Font size="26.0"/></font>
+                                        </Label>
+                                    </children>
+                                </AnchorPane>
+                            </HBox>
+
+                            <!-- My Tasks -->
+                            <TitledPane text="My Tasks" expanded="true">
+                                <content>
+                                    <VBox spacing="10">
+                                        <HBox spacing="8">
+                                            <ComboBox fx:id="taskFilterStatusBox" promptText="Status"/>
+                                            <ComboBox fx:id="taskFilterProjectBox" promptText="Project"/>
+                                            <ComboBox fx:id="taskFilterDueBox" promptText="Due Range"/>
+                                            <Pane HBox.hgrow="ALWAYS"/>
+                                            <Button text="Kanban View" onAction="#openKanbanEvent"/>
+                                            <Button text="New Task" onAction="#newTaskEvent"/>
+                                        </HBox>
+
+                                        <TableView fx:id="myTasksTable" prefHeight="260.0">
+                                            <columns>
+                                                <TableColumn fx:id="taskIdCol"       text="ID"        prefWidth="60"/>
+                                                <TableColumn fx:id="taskTitleCol"    text="Title"     prefWidth="280"/>
+                                                <TableColumn fx:id="taskProjectCol"  text="Project"   prefWidth="180"/>
+                                                <TableColumn fx:id="taskStatusCol"   text="Status"    prefWidth="120"/>
+                                                <TableColumn fx:id="taskDueCol"      text="Due"       prefWidth="120"/>
+                                            </columns>
+                                        </TableView>
+                                    </VBox>
+                                </content>
+                            </TitledPane>
+
+                            <!-- Timesheet (This Week) -->
+                            <TitledPane text="Timesheet (This Week)" expanded="true">
+                                <content>
+                                    <VBox spacing="10">
+                                        <HBox spacing="8">
+                                            <Label text="Quick Add:"/>
+                                            <ComboBox fx:id="tsProjectBox" promptText="Project"/>
+                                            <TextField fx:id="tsDescField" promptText="What did you work on?"/>
+                                            <TextField fx:id="tsHoursField" promptText="Hours (e.g., 2.5)" prefWidth="120"/>
+                                            <Button text="Add" onAction="#timesheetQuickAddEvent"/>
+                                            <Pane HBox.hgrow="ALWAYS"/>
+                                            <Button text="Submit Week" onAction="#timesheetSubmitEvent"/>
+                                        </HBox>
+
+                                        <BarChart fx:id="timesheetBar" prefHeight="220.0">
+                                            <xAxis>
+                                                <CategoryAxis fx:id="dayAxis" label="Day"/>
+                                            </xAxis>
+                                            <yAxis>
+                                                <NumberAxis fx:id="hourAxis" label="Hours"/>
+                                            </yAxis>
+                                        </BarChart>
+                                    </VBox>
+                                </content>
+                            </TitledPane>
+
+                            <!-- Notices + Activity side-by-side -->
+                            <HBox spacing="14">
+                                <TitledPane text="Notices" expanded="true">
+                                    <content>
+                                        <VBox spacing="8">
+                                            <ListView fx:id="noticesList" prefWidth="430.0" prefHeight="220.0"/>
+                                            <Button text="View All Notices" onAction="#openAllNoticesEvent" />
+                                        </VBox>
+                                    </content>
+                                </TitledPane>
+
+                                <TitledPane text="My Activity" expanded="true">
+                                    <content>
+                                        <ListView fx:id="activityList" prefWidth="430.0" prefHeight="260.0"/>
+                                    </content>
+                                </TitledPane>
+                            </HBox>
+
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </children>
+        </AnchorPane>
+
+    </children>
+</AnchorPane>

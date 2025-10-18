@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1280.0"
+            xmlns="http://javafx.com/javafx/24.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.onepercent.one_percent.Controllers.EmployeeProfileController">
+
+    <children>
+        <!-- ========= LEFT NAVIGATION ========= -->
+        <AnchorPane fx:id="navigation" prefHeight="720.0" prefWidth="300.0" styleClass="sidebar" stylesheets="@zadmin.css">
+            <children>
+                <ImageView fitHeight="92.0" fitWidth="92.0" layoutX="104.0" layoutY="28.0" pickOnBounds="true" preserveRatio="true">
+                    <image><Image url="@images/user.png"/></image>
+                </ImageView>
+                <Label layoutX="118.0" layoutY="126.0" text="Welcome">
+                    <font><Font size="13.0"/></font>
+                </Label>
+                <Label fx:id="employeeNameLabel" layoutX="96.0" layoutY="145.0" text="Employee">
+                    <font><Font size="20.0"/></font>
+                </Label>
+                <Separator layoutX="50.0" layoutY="178.0" prefWidth="200.0"/>
+                <VBox layoutX="12.0" layoutY="196.0" prefWidth="276.0" spacing="10">
+                    <children>
+                        <Button onAction="#goDashboard" prefHeight="42.0" prefWidth="276.0" text="Dashboard"/>
+                        <Button onAction="#goProjects"  prefHeight="42.0" prefWidth="276.0" text="Projects"/>
+                        <Button onAction="#goMyTasks"  prefHeight="42.0" prefWidth="276.0" text="My Tasks"/>
+                        <Button onAction="#goNotices"  prefHeight="42.0" prefWidth="276.0" text="Notices"/>
+                        <Button onAction="#goProfile"   prefHeight="42.0" prefWidth="276.0" text="Profile"/>
+                        <Button onAction="#goSettings"  prefHeight="42.0" prefWidth="276.0" text="Settings"/>
+                        <Separator/>
+                        <Button onAction="#logOutEvent" prefHeight="42.0" prefWidth="276.0" text="Log Out"/>
+                    </children>
+                </VBox>
+            </children>
+        </AnchorPane>
+
+        <!-- ========= RIGHT CONTENT ========= -->
+        <AnchorPane fx:id="rightPane" layoutX="300.0" prefHeight="720.0" prefWidth="980.0">
+            <children>
+                <ScrollPane fitToWidth="true" fitToHeight="true" prefWidth="980.0" prefHeight="720.0">
+                    <content>
+                        <VBox spacing="18.0">
+                            <padding><Insets top="20" right="24" bottom="24" left="24"/></padding>
+
+                            <!-- HEADER -->
+                            <HBox spacing="12">
+                                <Label text="My Profile" style="-fx-font-size: 22; -fx-font-weight: bold;"/>
+                                <Pane HBox.hgrow="ALWAYS"/>
+                                <Button text="Edit" onAction="#onEditProfile"/>
+                                <Button text="Save" onAction="#onSaveProfile"/>
+                            </HBox>
+
+                            <!-- BASIC INFO -->
+                            <TitledPane text="Basic Information" expanded="true">
+                                <content>
+                                    <GridPane hgap="12" vgap="10">
+                                        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                                        <columnConstraints>
+                                            <ColumnConstraints prefWidth="160"/>
+                                            <ColumnConstraints percentWidth="100"/>
+                                        </columnConstraints>
+
+                                        <Label text="Full Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="txtFullName" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                        <Label text="Email:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="txtEmail" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                        <Label text="Phone:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="txtPhone" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                        <Label text="Designation:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="txtDesignation" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                        <Label text="Department:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="txtDepartment" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                                        <Label text="Join Date:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                        <DatePicker fx:id="dpJoinDate" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                                    </GridPane>
+                                </content>
+                            </TitledPane>
+
+                            <!-- ADDRESS -->
+                            <TitledPane text="Address &amp; Contact" expanded="false">
+                            <content>
+                                    <GridPane hgap="12" vgap="10">
+                                        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                                        <columnConstraints>
+                                            <ColumnConstraints prefWidth="160"/>
+                                            <ColumnConstraints percentWidth="100"/>
+                                        </columnConstraints>
+
+                                        <Label text="Present Address:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                        <TextArea fx:id="txtPresentAddress" prefRowCount="3"
+                                                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                        <Label text="Permanent Address:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                        <TextArea fx:id="txtPermanentAddress" prefRowCount="3"
+                                                  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                    </GridPane>
+                                </content>
+                            </TitledPane>
+
+                            <!-- PROFILE IMAGE -->
+                            <TitledPane text="Profile Image" expanded="false">
+                                <content>
+                                    <HBox spacing="10" alignment="CENTER_LEFT">
+                                        <ImageView fx:id="profileImage" fitWidth="120" fitHeight="120" preserveRatio="true"/>
+                                        <VBox spacing="8">
+                                            <Button text="Upload" onAction="#onUploadImage"/>
+                                            <Button text="Remove" onAction="#onRemoveImage"/>
+                                        </VBox>
+                                    </HBox>
+                                </content>
+                            </TitledPane>
+
+                            <!-- SECURITY -->
+                            <TitledPane text="Security" expanded="false">
+                                <content>
+                                    <GridPane hgap="12" vgap="10">
+                                        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                                        <columnConstraints>
+                                            <ColumnConstraints prefWidth="160"/>
+                                            <ColumnConstraints percentWidth="100"/>
+                                        </columnConstraints>
+
+                                        <Label text="Current Password:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                        <PasswordField fx:id="txtCurrentPass" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                        <Label text="New Password:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                        <PasswordField fx:id="txtNewPass" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                        <Label text="Confirm Password:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                        <PasswordField fx:id="txtConfirmPass" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                        <Button text="Change Password" onAction="#onChangePassword"
+                                                GridPane.rowIndex="3" GridPane.columnIndex="1" />
+                                    </GridPane>
+                                </content>
+                            </TitledPane>
+
+                            <!-- FOOTER STATUS -->
+                            <Label fx:id="statusLabel" text="" style="-fx-text-fill: #555;"/>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </children>
+        </AnchorPane>
+    </children>
+</AnchorPane>

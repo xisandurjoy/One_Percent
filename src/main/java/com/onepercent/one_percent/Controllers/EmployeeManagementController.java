@@ -1,5 +1,6 @@
 package com.onepercent.one_percent.Controllers;
 
+import com.onepercent.one_percent.HelloApplication;
 import com.onepercent.one_percent.models.Employee;
 import com.onepercent.one_percent.services.EmployeeService;
 import com.onepercent.one_percent.services.ActivityService;
@@ -384,13 +385,13 @@ public class EmployeeManagementController {
     }
 
     /* ============= SIDE MENU (placeholders) ============== */
-    @FXML void HomeEvent(ActionEvent e) {}
-    @FXML void clientEvent(ActionEvent e) {}
-    @FXML void employeeEvent(ActionEvent e) {}
-    @FXML void projectEvent(ActionEvent e) {}
-    @FXML void reportEvent(ActionEvent e) {}
-    @FXML void settingEvent(ActionEvent e) {}
-    @FXML void logOutEvent(ActionEvent e) {}
+    @FXML void HomeEvent(ActionEvent e)     { HelloApplication.changeScene("admindashboard"); }
+    @FXML void clientEvent(ActionEvent e)   { HelloApplication.changeScene("clientManagement"); }
+    @FXML void employeeEvent(ActionEvent e) { HelloApplication.changeScene("employeemanagement"); }
+    @FXML void projectEvent(ActionEvent e)  { HelloApplication.changeScene("projectManagement"); }
+    @FXML void reportEvent(ActionEvent e)   { HelloApplication.changeScene("reportManagement"); }
+    @FXML void settingEvent(ActionEvent e)  { HelloApplication.changeScene("adminSetting"); }
+    @FXML void logOutEvent(ActionEvent e)   { HelloApplication.changeScene("login"); }
 
     /* ====== Legacy aliases to avoid FXML handler errors ==== */
     @FXML void deleteEvent(ActionEvent e) { employeeDeleteEvent(e); }

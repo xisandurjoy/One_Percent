@@ -4,47 +4,120 @@ import com.onepercent.one_percent.models.User;
 import com.onepercent.one_percent.utility.BaseService;
 import com.onepercent.one_percent.services.MailService;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Timestamp;
+import java.sql.*;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Optional;
 import java.util.Random;
 
 public class UserService extends BaseService {
+    public Optional<User> authenticateFlexible(String emailOrPhone, String plainPassword, String expectedRoleOrNull) {
+        String sql = """
+        SELECT id,name,email,password,user_type,phone,company,address,dept,profile_image_path
+        FROM users
+        WHERE (email=? OR phone=?) AND password=?  -- MVP: plain
+        LIMIT 1
+    """;
+        try (var c=getConnection(); var ps=c.prepareStatement(sql)) {
+            ps.setString(1, emailOrPhone);
+            ps.setString(2, emailOrPhone);
+            ps.setString(3, plainPassword);
+            try (var rs=ps.executeQuery()){
+                if (rs.next()){
+                    User u = map(rs);
+                    if (expectedRoleOrNull==null
+                            || expectedRoleOrNull.isBlank()
+                            || expectedRoleOrNull.equalsIgnoreCase(u.getUserType())) {
+                        return Optional.of(u);
+                    }
+                }
+            }
+        } catch (Exception ex){ ex.printStackTrace(); }
+        return Optional.empty();
+    }
+
+    public Optional<Integer> findEmployeeIdByUserId(int userId){
+        final String sql = "SELECT id FROM employees WHERE user_id=? LIMIT 1";
+        try (var c = getConnection(); var ps = c.prepareStatement(sql)){
+            ps.setInt(1, userId);
+            try (var rs = ps.executeQuery()){
+                if (rs.next()) return Optional.of(rs.getInt(1));
+            }
+        } catch (Exception ex){ ex.printStackTrace(); }
+        return Optional.empty();
+    }
 
     /* ================= Registration ================= */
     public boolean register(User u) {
-        String sql = """
-          INSERT INTO users
+        final String INSERT_USER = """
+            INSERT INTO users
             (name, email, password, user_type, phone, company, address, dept, profile_image_path)
-          VALUES
-            (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?,?,?,?,?,?,?,?,?)
         """;
 
-        try (Connection con = getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        // employees.email এ UNIQUE index থাকতে হবে
+        final String UPSERT_EMP = """
+            INSERT INTO employees
+                (user_id, name, email, phone, dept, designation, salary, join_date, status, image_path)
+            VALUES (?,?,?,?,?, '', 0.0, CURDATE(), 'Active', ?)
+            ON DUPLICATE KEY UPDATE
+                user_id = VALUES(user_id),
+                name    = VALUES(name),
+                phone   = VALUES(phone),
+                dept    = VALUES(dept),
+                status  = 'Active',
+                image_path = VALUES(image_path)
+        """;
 
-            ps.setString(1,  u.getName());
-            ps.setString(2,  u.getEmail());
-            ps.setString(3,  u.getPassword());   // (MVP) plain
-            ps.setString(4,  u.getUserType());
-            ps.setString(5,  u.getPhone());
-            ps.setString(6,  u.getCompany());
-            ps.setString(7,  u.getAddress());
-            ps.setString(8,  u.getDept());
-            ps.setString(9,  u.getProfileImagePath());
+        try (Connection con = getConnection()) {
+            con.setAutoCommit(false);
 
-            return ps.executeUpdate() == 1;
+            // 1) users insert
+            int newUserId;
+            try (PreparedStatement ps = con.prepareStatement(INSERT_USER, Statement.RETURN_GENERATED_KEYS)) {
+                ps.setString(1,  nv(u.getName()));
+                ps.setString(2,  nv(u.getEmail()));
+                ps.setString(3,  nv(u.getPassword()));     // MVP: plain
+                ps.setString(4,  nv(u.getUserType()));     // EMPLOYEE / CLIENT
+                ps.setString(5,  nv(u.getPhone()));
+                ps.setString(6,  nv(u.getCompany()));
+                ps.setString(7,  nv(u.getAddress()));
+                ps.setString(8,  nv(u.getDept()));
+                ps.setString(9,  nv(u.getProfileImagePath()));
 
+                if (ps.executeUpdate() != 1) { con.rollback(); return false; }
+                try (ResultSet keys = ps.getGeneratedKeys()) {
+                    if (!keys.next()) { con.rollback(); return false; }
+                    newUserId = keys.getInt(1);
+                }
+            }
+
+            // 2) role = EMPLOYEE হলে employees এ upsert
+            if ("EMPLOYEE".equalsIgnoreCase(u.getUserType())) {
+                try (PreparedStatement ps = con.prepareStatement(UPSERT_EMP)) {
+                    ps.setInt(1,  newUserId);
+                    ps.setString(2, nv(u.getName()));
+                    ps.setString(3, nv(u.getEmail()));      // <-- UNIQUE key
+                    ps.setString(4, nv(u.getPhone()));
+                    ps.setString(5, nv(u.getDept()));
+                    ps.setString(6, nv(u.getProfileImagePath()));
+                    ps.executeUpdate();                      // insert or update
+                }
+            }
+
+            con.commit();
+            return true;
+
+        } catch (SQLIntegrityConstraintViolationException dup) {
+            // users.email ডুপ্লিকেট হলে এখানে ধরা পড়বে
+            return false;
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
         }
     }
+
+    private static String nv(String s){ return s==null? "" : s.trim(); }
 
     /* ================= Login ================= */
     public Optional<User> authenticate(String email, String plainPassword, String expectedRoleOrNull) {

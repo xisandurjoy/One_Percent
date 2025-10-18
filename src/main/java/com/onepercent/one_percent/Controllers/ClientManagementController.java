@@ -297,15 +297,15 @@ public class ClientManagementController {
     void clientSearchEvent(KeyEvent event) { applyFilter(); }
 
     // Navigation stubs (kept as-is to match FXML if wired)
-    @FXML void HomeEvent(ActionEvent event) {
-        HelloApplication.changeScene("admindashboard");
-    }
-    @FXML void clientEvent(ActionEvent event) {HelloApplication.changeScene("clientManagement");}
-    @FXML void employeeEvent(ActionEvent event) {HelloApplication.changeScene("employeemanagement");}
-    @FXML void logOutEvent(ActionEvent event) {HelloApplication.changeScene("login");}
-    @FXML void projectEvent(ActionEvent event) {HelloApplication.changeScene("projectManagement");}
-    @FXML void reportEvent(ActionEvent event) {HelloApplication.changeScene("reportManagement");}
-    @FXML void settingEvent(ActionEvent event) {}
+
+    @FXML void HomeEvent(ActionEvent e)     { HelloApplication.changeScene("admindashboard"); }
+    @FXML void clientEvent(ActionEvent e)   { HelloApplication.changeScene("clientManagement"); }
+    @FXML void employeeEvent(ActionEvent e) { HelloApplication.changeScene("employeemanagement"); }
+    @FXML void projectEvent(ActionEvent e)  { HelloApplication.changeScene("projectManagement"); }
+    @FXML void reportEvent(ActionEvent e)   { HelloApplication.changeScene("reportManagement"); }
+    @FXML void settingEvent(ActionEvent e)  { HelloApplication.changeScene("adminSetting"); }
+    @FXML void logOutEvent(ActionEvent e)   { HelloApplication.changeScene("login"); }
+
 
     /* ===================== Utils (refactored names) ===================== */
     private void hidePane(AnchorPane pane) {

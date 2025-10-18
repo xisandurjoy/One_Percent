@@ -5,6 +5,10 @@ module com.onepercent.one_percent {
     requires java.sql;
     requires de.jensd.fx.glyphs.fontawesome;
     requires java.mail;
+    requires java.prefs;
+    requires java.desktop;
+    requires javafx.swing;
+    requires activation;
 
     // FXML লোডার যাতে কন্ট্রোলার অ্যাক্সেস করতে পারে
     opens com.onepercent.one_percent to javafx.fxml;
